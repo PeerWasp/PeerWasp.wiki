@@ -4,6 +4,7 @@ The State Machine is implemented using the [state pattern](http://en.wikipedia.o
 * Context: Action.java
 * State: AbstractActionState.java
 * Concrete State: All other states, like LocalCreateState.java
+
 ## States
 The State Machine defines the following 8 states for files:
 * InitialState: This state is for two categories of files. The first category is files which are new to the local PeerWasp instance. The first event on a file (evidently a LocalCreateEvent in most cases). is handled in this state. The second category is files which have been soft-deleted, i.e. don't exist on the hard disk anymore, but are still stored in the Hive2Hive network and ready to be downloaded again. Generally, files are not in this state after a event affecting the network has been handled and, therefore, no final operation is defined in this state.

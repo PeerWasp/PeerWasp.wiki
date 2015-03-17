@@ -19,9 +19,18 @@ The State Machine defines the following 8 states for files:
 ## State changing policy
 The table below summarizes all transitions defined in the State Machine depending on the current state (on the left hand side) and the event (on the top). The table can be read the following way: Where the row of a state and the column of an event intersect, the end state of the transition is defined. The abbreviations are explained on the left side as well.
 
-There is a default handling for most events defined in the `AbstractActionState`. Some states override this handling, shown with and emphasized black font. The others (grey italic font) use the default handling.
+There is a default handling for most events defined in the `AbstractActionState`. Some states override this handling, shown with and emphasized black font. The others (grey italic font) use the default handling. The small numbers indicate special cases and are explained below.
 
 ![all transitions](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/state_machine.PNG)
+
+1. In the `RemoteCreateState`, a local create event is expected since a file is downloaded and locally "created".
+2. This is a conflict. The file from the network has a higher priority, hence we stay in the `RemoteCreateState`. The local version of the file is renamed and automatically put into `LocalCreateState` due to the local create event produced by the rename operation
+3. The file was remotely moved after it has been remotely created. Handle it as a remote create event at the destination of move operation to download the file. This file is not relevant anymore, hence the transition into the `InitialState`.
+4. This is a classic case of a conflict, as the same file was modified locally and remotely concurrently from the systems perspective. We stay in `RemoteUpdateState`, as the remote file has the higher priority. The local version is moved, leading to a local create event.
+5. Similar to case 3), the file was remotely moved after it was remotely updated. Handle it as a remote update at the destination of the move operation to download the file. This file is not relevant anymore
+6. To be removed.
+7. If a remote hard-delete event happens on a file in the `LocalMoveState`, a local create event is issued instead at the destination of the move. This can be done since the file is not known in the network anymore due to the delete operation.
+
 
 ## Event Handling in Action.java
 Action.java has a handler for each file event handled using the State Machine. In general, Action.java handles the events in the following manner.

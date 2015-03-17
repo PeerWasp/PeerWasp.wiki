@@ -48,6 +48,7 @@ This section illustrates the default handling of the most common events and stat
 Local create:
 An action is created for this file and is in the InitialState by default. The local create event leads to a transition into the local create state. When the file is successfully added to Hive2Hive, no ExecutionException is thrown, and the Action transitions into the EstablishedState.
 
+
 Local soft-delete / removed from selective synchronization:
 The action is assumed to be in the EstablishedState. The event leads to a transition into the InitialState. No network-sensitive operation has to be done.
 
@@ -69,7 +70,7 @@ Remote Update:
 This event is handled equally as the remote create. The only difference is that the action is assumed to be in the EstablishedState already, and then transistions into the Remote update state. When the download of the new version conclues, the EstablishedState is restored.
 
 Remote Move
-A remote move does not require any kind of network interactive operation, but only a local move. As this handling is straight forward, no particular state is required. The file is moved on the harddisk.
+A remote move does not require any kind of network interactive operation, but only a local move. As this handling is straight forward, no particular state is required. Before the file is moved on the harddisk, the file component is moved in the file tree. This has the convenient side effect that the delete and create event introduced by the move operation on the file system are not mistaken as a local move operation. This is because the action on which the local create event occurs is not in the InitialState (but e.g. in the EstablishedState, in which the handling of the local create event has no effect), and the source file is already removed from the file tree.
 
 Remote Delete:
 This event corresponds to a hard-delete on another device. Thus, the file has to be removed from the network and all devices. Since there results no network interaction from the handling of this event, there is no RemoteDeleteState. Instead, the file is just removed from the file tree and the hard disk

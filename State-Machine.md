@@ -17,7 +17,8 @@ The State Machine defines the following 8 states for files:
 * LocalHardDeleteState: Files in this state have been hard-deleted by the user, i.e. deleted with the intention to remove them completely from the Hive2Hive network.
 
 ## State changing policy
-
+The table below summarizes all transitions defined in the State Machine depending on the current state (on the left hand side) and the event (on the top). The end state of the transition is defined where the row of a corresponding state and the column of an event intersect. There is a default handling for most events defined in the AbstractActionState. Some states override this handling.
+![all transitions](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/state_machine.PNG)
 
 ## Event Handling in Action.java
 Action.java has a handler for each file event handled using the State Machine. In general, Action.java handles the events in the following manner.
@@ -49,6 +50,7 @@ This section illustrates the default handling of the most common events and stat
 ### Locally add a file
 An action is created for this file and is in the InitialState by default. The local create event leads to a transition into the local create state. When the file is successfully added to Hive2Hive, no ExecutionException is thrown, and the Action transitions into the EstablishedState.
 
+![transitions when adding a file locally](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/localcreate.PNG)
 
 ### Locally soft-delete a file (remove from selective synchronization)
 The action is assumed to be in the EstablishedState. The event leads to a transition into the InitialState. No network-sensitive operation has to be done.

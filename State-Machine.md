@@ -17,7 +17,10 @@ The State Machine defines the following 8 states for files:
 * LocalHardDeleteState: Files in this state have been hard-deleted by the user, i.e. deleted with the intention to remove them completely from the Hive2Hive network.
 
 ## State changing policy
-The table below summarizes all transitions defined in the State Machine depending on the current state (on the left hand side) and the event (on the top). The end state of the transition is defined where the row of a corresponding state and the column of an event intersect. There is a default handling for most events defined in the AbstractActionState. Some states override this handling.
+The table below summarizes all transitions defined in the State Machine depending on the current state (on the left hand side) and the event (on the top). The table can be read the following way: Where the row of a state and the column of an event intersect, the end state of the transition is defined. The abbreviations are explained on the left side as well.
+
+There is a default handling for most events defined in the `AbstractActionState`. Some states override this handling, shown with and emphasized black font. The others (grey italic font) use the default handling.
+
 ![all transitions](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/state_machine.PNG)
 
 ## Event Handling in Action.java

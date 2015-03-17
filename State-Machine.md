@@ -5,6 +5,7 @@ The State Machine is implemented using the [state pattern](http://en.wikipedia.o
 * State: AbstractActionState.java
 * Concrete State: All other states, like LocalCreateState.java
 
+## General Event Handling
 Action.java has a handler for each file event handled using the State Machine. In general, Action.java handles the events in the following manner.
 
 1. It acquires a lock on it's own lock instance variable, such that new events cannot interfere with the current handling.

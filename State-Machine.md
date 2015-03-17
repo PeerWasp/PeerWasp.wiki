@@ -4,3 +4,9 @@ The State Machine is implemented using the [state pattern](http://en.wikipedia.o
 * Context: Action.java
 * State: AbstractActionState.java
 * Concrete State: All other states, like LocalCreateState.java
+
+Action.java has a handler for each file event handled using the State Machine. In general, Action.java handles the events in the following manner.
+1. It acquires a lock on it's own lock instance variable, such that new events cannot interfere with the current handling.
+2. a) If the action is currently executing (i.e. a Hive2Hive operation is started and did not conclude yet), the nextState changed depending on the previous nextState and the handled event. If necessary, the changedWhileExecuted flag is set to true.
+2. b) If the action is currently NOT executing, which can be considered as the default case, the event is completely handled on the currentState. For this purpose, currentState.handle_WhateverEvent_() is called.
+3. Finally, the lock is released.

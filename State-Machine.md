@@ -62,6 +62,15 @@ The source file of the move operation is in the EstablishedState and experiences
 
 The destination file of the move operation is created and hence, in the InitialState, where the local create event is handled. The State Machine distinguishes between ordinary create and move operations at this point. Since there is a matching move candidate in the previously mentioned SetMultimap (matching means the content hashs are equal and the time stamps of the two Action objects are minimal), a move operation is detected. In PeerWasp, move operations are generally performed on the source file. Hence, the handler calls the handleLocalMove() method on the source to signal a local move event. The source file then transitions from the InitialState to the LocalMoveState and invokes the corresponding Hive2Hive operation to transmit the move to the network. The destination file of the move operation (the one, on which the local create event was observed) is not relevant anymore, since the source was moved accordingly in the FileTree.
 
-### Local Create
-* The 
+Remote create:
+A remote create event occurs and the action for this file is created. The event is handled in the InitialState. The file is downloaded from the network. Once the download is complete, the action changes into the EstablishedState
+
+Remote Update:
+This event is handled equally as the remote create. The only difference is that the action is assumed to be in the EstablishedState already, and then transistions into the Remote update state. When the download of the new version conclues, the EstablishedState is restored.
+
+Remote Move
+A remote move does not require any kind of network interactive operation, but only a local move. As this handling is straight forward, no particular state is required. The file is moved on the harddisk.
+
+Remote Delete:
+This event corresponds to a hard-delete on another device. Thus, the file has to be removed from the network and all devices. Since there results no network interaction from the handling of this event, there is no RemoteDeleteState. Instead, the file is just removed from the file tree and the hard disk
 

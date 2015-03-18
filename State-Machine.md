@@ -35,13 +35,13 @@ The state machine is complex due to the large number of possible states and even
 ## States
 The State Machine defines the following 8 states for files:
 * [[InitialState|initialstate]]: Used for new, locally created files, and for soft-deleted files.
-* `EstablishedState`: Used as a default if no unhandled events exist for a file.
-* `LocalCreateState`: Used for new, locally created files, after the local create event was handled in the `InitialState` but before the upload to Hive2Hive completes.
-* `LocalUpdateState`: Used for previously uploaded files, whose content changed locally.
-* `LocalMoveState`: Used for locally moved or renamed files.
-* `RemoteCreateState`: Used for files which have been remotely created but do not exist yet locally.
-* `RemoteUpdateState`: Used for uploaded files which changed remotely.
-* `LocalHardDeleteState`: Used for files that have been hard-deleted by the user, i.e. deleted with the intention to remove them completely from the Hive2Hive network.
+* [[EstablishedState|establishedstate]]: Used as a default if no unhandled events exist for a file.
+* [[LocalCreateState|localcreatestate]]: Used for new, locally created files, after the local create event was handled in the `InitialState` but before the upload to Hive2Hive completes.
+* [[LocalUpdateState|localupdatestate]]: Used for previously uploaded files, whose content changed locally.
+* [[LocalMoveState|localmovestate]]: Used for locally moved or renamed files.
+* [[RemoteCreateState|remotecreatestate]]: Used for files which have been remotely created but do not exist yet locally.
+* [[RemoteUpdateState|remoteupdatestate]]: Used for uploaded files which changed remotely.
+* [[LocalHardDeleteState|localharddeletestate]]: Used for files that have been hard-deleted by the user, i.e. deleted with the intention to remove them completely from the Hive2Hive network.
 
 ## State changing policy
 The table below summarizes all transitions defined in the State Machine depending on the current state (on the left hand side) and the event (on the top). The table can be read the following way: Where the row of a state and the column of an event intersect, the end state of the transition is defined. The abbreviations are explained on the left side as well.

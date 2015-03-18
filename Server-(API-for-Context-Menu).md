@@ -1,1 +1,1 @@
-TODO
+![Server Architecture Overview](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/server.png)

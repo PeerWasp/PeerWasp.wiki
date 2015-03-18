@@ -14,5 +14,9 @@ The`ÀctivityLogger` stores all `ActivityItem`s during the application lifetime.
  
 #### Collectors
 ### GUI
+The activity window (stage) is initialized and loaded by the `ActivityStage` class in response to the user who opens the window using the tray menu. 
+The `ActivityController` and the JavaFX code in `/resources/view/activity/Main.fxml` are responsible for presenting the list of `ActivityItem`s to the user. The former is responsible for filtering and sorting items and the latter is responsible for the layout and displaying the list of items. 
+Furthermore, the controller interconnects to the core by binding to the list of items provided by the `ActivityLogger`.
+The layout of individual activity items is determined by the `ActivityItemCell`.
 
 

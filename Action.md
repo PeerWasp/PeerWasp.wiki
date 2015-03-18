@@ -20,4 +20,7 @@ For the sake of completeness we provide an exhaustive list on all event handlers
  * `handleRemoteMoveEvent(Path moveTarget)`
 * Handlers of special events:
  * `handleLocalHardDeleteEvent()`: Triggered by the user if a file has to be removed from the network. This happens using the PeerWasp context menu options in the Windows Explorer or in the Synchronization View.
+
+
+Imagine a file which is locally created and uploaded to the network. While the upload is still ongoing, the file is modified. The reasonable handling of this case it to wait until the initial upload is successfull, and then trigger the update operation. This means, we need a way to modify the next state a file transitions to such that it is aware of the modification and initiates a new upload operation.  As discussed in TODO, `Action` maintains two states, the `AbstractActionState currentState` and the `AbstractActionState nextState`. This is because the state of a file is finally changed when a network operation corresponding to the current state of a file finished successfully. As soon as other events occur during the execution of the aforesaid operation, they have to be handled as if the operation is already finished. 
  * `handleLocalMoveEvent(Path moveTarget)`: Triggered by the State Machine if a delete and a create event on two different files are recognized as a single rename or move operation on the local hard disk.

@@ -2,9 +2,9 @@ The State Machine is an important component of the PeerWasp core. It is used to 
 
 ## The bigger picture
 The State Machine is implemented using the [state pattern](http://en.wikipedia.org/wiki/State_pattern). The roles of the state pattern are hold by the following classes:
-* Context: Action.java
-* State: AbstractActionState.java
-* Concrete State: All other states, like LocalCreateState.java
+* Context: `Action`
+* State: `AbstractActionState`
+* Concrete State: All other states, like `LocalCreateState`
 
 There is actually a State Machine for each file, and the state of the file is defined by `AbstractActionState currentState` in `Action`. Files and folders are represented in PeerWasp using the interface `FileComponent` as discussed here. The `FileComponent` is a complete representation of a the file in the `FileTree` with a path, a content hash, children in case of a folder, and so on. The `Action` is only used to separate and encapsulate the file's state from the `FileComponent`. Hence, there is a `FileComponent` and an `Action` for each file. There is a one-to-one mapping between these instances expressed by mutual references. In other words, a state transition actually happens on the `currentState` in the `Action` of a particular `FileComponent`. To prevent tedious formulations, we just talk about the "state of a file" through out this section.
 ## States

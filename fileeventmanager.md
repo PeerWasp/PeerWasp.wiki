@@ -1,12 +1,12 @@
 The `FileEventManager` is the connection between event sources like the `FolderWatchService` or the  `MessageBus`, and the PeerWasp core, which aggregates and handles these events.
 
-The following section provides bullet points summarizing the handling from the `FileEventManager^'s perspective.
+The following section provides bullet points summarizing the handling of the various events from the `FileEventManager`'s perspective.
 
 ###Handlers
 
 **public void onLocalFileCreated(final Path path)**
 
-Handles incoming create events. For folders, this handler checks by analyzing its structure, if it is the destination of a folder move operation. This unnecessary hashing over the whole folder content.
+Occurs when a new file or folder appears on the hard-disk.
 
 1. Get the `FileComponent` from the `FileTree
 2. Mark it as synchronized (`fileComponent.setSynchronized(true)`)
@@ -31,6 +31,8 @@ Used to handle update events from the file system.
 
 **public void onLocalFileDeleted(final Path path)**
 
+Occurs when a file is deleted from the hard-disk.
+
 1. Get the `FileComponent` from the `FileTree`
 2. Publish a message about the event to inform the GUI using the `MessageBus` (`LocalFileSoftDeleteMessage`)
 3. Forward the event to its State Machine (`Action.handleLocalSoftDeleteEvent()`)
@@ -40,5 +42,80 @@ Used to handle update events from the file system.
 
 **public void onLocalFileHardDelete(final Path path)**
 
+Occurs when the user decides to hard-delete a file using the context menus in the Windows Explorer or the view "Settings > Synchronization".
+
 1. Get the `FileComponent` from the `FileTree`
 2. Forward the event to its State Machine (`Action.handleLocalHardDeleteEvent()`
+
+***
+
+**public void onFileSoftDeleted(final Path path)**
+
+Triggered by the user using the view "Settings > Synchronization" by unchecking checkboxes, and confirming with "Accept". This handler deletes the corresponding file or folder recursively.
+
+1. Get the `FileComponent` from the `FileTree`
+2. Set the `FileComponent` to soft-deleted (`fileComponent.setIsSynchronized(false)`)
+3. Delete the files on the hard-disk. This generate local delete events, which invoke the `FileEventManager.onLocalFileDeleted(final Path)` discussed above.
+
+***
+
+**public void onFileSynchronized(final Path path, boolean isFolder)**
+Triggered by the user in the view "Settings > Synchronization" by re-checking unchecked checkboxes, and confirming with "Accept." 
+
+1. Get the `FileComponent` from the `FileTree`
+2. Set the `FileComponent` to synchronized (`fileComponent.setIsSynchronized(true)`)
+3. Trigger the `onFileAdd(FileAddEvent)` to fake a remote create event and initiate the download of the file.
+
+***
+
+**public synchronized void onFileAdd(final IFileAddEvent fileEvent)**
+
+1. Get the `FileComponent` from the `FileTree`
+2. Is the next existing ancestor of the  `FileComponent` synchronized? If yes:
+  * Set the `FileComponent` to synchronized (`fileComponent.setIsSynchronized(true)`)
+  * Forward the event to its State Machine (`Action.handleRemoteCreateEvent()`
+3. Else set the `FileComponent` to soft-deleted (`fileComponent.setIsSynchronized(true)`, as it should not be downloaded.
+
+***
+
+**public void onFileDelete(final IFileDeleteEvent fileEvent)**
+Triggered by a hard-delete (complete remove) operation of a file on another device
+
+1. Get the `FileComponent` from the `FileTree`
+2. Forward the event to its State Machine (`Action.handleRemoteDeleteEvent()`
+3. Publish a message about the event to inform the GUI with `messageBus.publish(new RemoteFileDeletedMessage(FileHelper));
+
+***
+
+**public void onFileUpdate(final IFileUpdateEvent fileEvent)**
+
+Triggered by a new version of an existing file in the network.
+
+1. Get the `FileComponent` from the `FileTree`
+2. Forward the event to its State Machine (`Action.handleRemoteUpdateEvent()
+
+***
+
+**public void onFileMove(final IFileMoveEvent fileEvent)**
+
+Triggered when a file has been moved on another machine.
+
+1. Get the source `FileComponent` from the `FileTree`
+2. Forward the event to its State Machine (`Action.handleRemoteMoveEvent(Path target)
+3. Publish a message about the event to inform the GUI with `messageBus.publish(new RemoteFileMovedMessage(FileInfo srcFile, FileInfo dstFile));
+
+***
+
+**public void onFileShare(IFileShareEvent fileEvent)**
+
+Triggered when another PeerWasp uses shares a folder with this user. Sharing in the first PeerWasp release is very simplistic, as the currently provided sharing mechanism in Hive2Hive does not allow a more sophisticated implementation. The user is only informed about the sharing and _NOT_ invited, thus the folder is automatically synchronized onto his machine. Hence, this handler only needs to inform the GUI about the new folder:
+
+1. Publish an `InformationNotification` for the tray bubble message
+2. Publish a `RemoteShareFolderMessage` to inform the Activity Log and the Synchronization view
+
+***
+
+**public void onForceSync(ForceSyncMessage message)** and
+**public void onForceSyncComplete(ForceSyncCompleteMessage message)**
+
+These two handlers are called by the `ForceSyncHandler` and initialize (or conclude) the force synchronization phase. This is important as events occuring during that phase are not handled the same way in the `FileEventManager`.

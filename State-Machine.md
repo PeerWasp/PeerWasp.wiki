@@ -5,6 +5,8 @@ The State Machine is implemented using the [state pattern](http://en.wikipedia.o
 * State: AbstractActionState.java
 * Concrete State: All other states, like LocalCreateState.java
 
+## The State Machine in the bigger picture
+There is a State Machine for each file, and the state of the file is defined in `AbstractActionState Action.currentState`. Files and folders are represented in PeerWasp using the interface `FileComponent`, and its implementations `FileLeaf` (files) and `FolderComposite` (folders). Where as `FileComponents` represent the file in the `FileTree` with a path, a content hash, children in case of a folder, and so on, `Action` is only used to make the `FileComponent` compatible with the State Machine and seperate the state transitions and event handling from the main `FileComponent` object. Hence, a state transition actually happens on the `currentState` in the `Action` of a particulat `FileComponent`. To prevent tedious formulations, we just talk about the "state of a file" through out this section.
 ## States
 The State Machine defines the following 8 states for files:
 * `InitialState`: Used for new, locally created files, and for soft-deleted files.

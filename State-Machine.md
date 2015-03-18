@@ -1,12 +1,12 @@
 The State Machine is an important component of the PeerWasp core. It is used to provide a state for each file in the user's PeerWasp folder to decide how upcoming file events have to be handled.
 
+## The bigger picture
 The State Machine is implemented using the [state pattern](http://en.wikipedia.org/wiki/State_pattern). The roles of the state pattern are hold by the following classes:
 * Context: Action.java
 * State: AbstractActionState.java
 * Concrete State: All other states, like LocalCreateState.java
 
-## The State Machine in the bigger picture
-There is a State Machine for each file, and the state of the file is defined in `AbstractActionState Action.currentState`. Files and folders are represented in PeerWasp using the interface `FileComponent`, and its implementations `FileLeaf` (files) and `FolderComposite` (folders). Where as `FileComponents` represent the file in the `FileTree` with a path, a content hash, children in case of a folder, and so on, `Action` is only used to make the `FileComponent` compatible with the State Machine and seperate the state transitions and event handling from the main `FileComponent` object. Hence, a state transition actually happens on the `currentState` in the `Action` of a particulat `FileComponent`. To prevent tedious formulations, we just talk about the "state of a file" through out this section.
+There is actually a State Machine for each file, and the state of the file is defined by `AbstractActionState currentState` in `Action`. Files and folders are represented in PeerWasp using the interface `FileComponent` as discussed here. The `FileComponent` is a complete representation of a the file in the `FileTree` with a path, a content hash, children in case of a folder, and so on. The `Action` is only used to separate and encapsulate the file's state from the `FileComponent`. Hence, there is a `FileComponent` and an `Action` for each file. There is a one-to-one mapping between these instances expressed by mutual references. In other words, a state transition actually happens on the `currentState` in the `Action` of a particular `FileComponent`. To prevent tedious formulations, we just talk about the "state of a file" through out this section.
 ## States
 The State Machine defines the following 8 states for files:
 * `InitialState`: Used for new, locally created files, and for soft-deleted files.

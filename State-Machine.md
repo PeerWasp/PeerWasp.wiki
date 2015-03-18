@@ -1,12 +1,16 @@
 The State Machine is an important component of the PeerWasp core. It is used to provide a state for each file in the user's PeerWasp folder to decide how upcoming file events have to be handled.
 
+## Important introductive remark
+There is written quite a lot about "state transitions" throughout this page. Such a state transition actually happens generally on the `currentState` in the `Action` of a particular `FileComponent`. To prevent tedious formulations with a lot of in-code expressions, we just talk about transitions of the "state of a file" in the following sections.
+
 ## The bigger picture
 The State Machine is implemented using the [state pattern](http://en.wikipedia.org/wiki/State_pattern). The roles of the state pattern are hold by the following classes:
 * Context: `Action`
 * State: `AbstractActionState`
 * Concrete State: All other states, like `LocalCreateState`
 
-There is actually a State Machine for each file, and the state of the file is defined by `AbstractActionState currentState` in `Action`. Files and folders are represented in PeerWasp using the interface `FileComponent` as discussed here. The `FileComponent` is a complete representation of a the file in the `FileTree` with a path, a content hash, children in case of a folder, and so on. The `Action` is only used to separate and encapsulate the file's state from the `FileComponent`. Hence, there is a `FileComponent` and an `Action` for each file. There is a one-to-one mapping between these instances expressed by mutual references. In other words, a state transition actually happens on the `currentState` in the `Action` of a particular `FileComponent`. To prevent tedious formulations, we just talk about the "state of a file" through out this section.
+There is actually a State Machine for each file, and the state of the file is defined by `AbstractActionState currentState` in `Action`. Files and folders are represented in PeerWasp using the interface `FileComponent` as discussed here. The `FileComponent` is a complete representation of a the file in the `FileTree` with a path, a content hash, children in case of a folder, and so on. The `Action` is only used to separate and encapsulate the file's state from the `FileComponent`. Hence, there is a `FileComponent` and an `Action` for each file. There is a one-to-one mapping between these instances expressed by mutual references. 
+
 ## States
 The State Machine defines the following 8 states for files:
 * `InitialState`: Used for new, locally created files, and for soft-deleted files.
@@ -27,54 +31,55 @@ There is a default handling for most events defined in the `AbstractActionState`
 
 1. In the `RemoteCreateState`, a local create event is expected since a file is downloaded and locally "created".
 2. This is a conflict. The file from the network has a higher priority, hence we stay in the `RemoteCreateState`. The local version of the file is renamed and automatically put into `LocalCreateState` due to the local create event produced by the rename operation
-3. The file was remotely moved after it has been remotely created. Handle it as a remote create event at the destination of move operation to download the file. This file is not relevant anymore, hence the transition into the `InitialState`.
+3. The file was remotely moved after it has been remotely created. Handle it as a remote create event at the 
+destination of move operation to download the file. This file is not relevant anymore, hence the transition into the `InitialState`.
 4. This is a classic case of a conflict, as the same file was modified locally and remotely concurrently from the systems perspective. We stay in `RemoteUpdateState`, as the remote file has the higher priority. The local version is moved, leading to a local create event.
 5. Similar to case 3), the file was remotely moved after it was remotely updated. Handle it as a remote update at the destination of the move operation to download the file. This file is not relevant anymore
 **6. To be removed.**
 7. If a remote hard-delete event happens on a file in the `LocalMoveState`, a local create event is issued instead at the destination of the move. This can be done since the file is not known in the network anymore due to the delete operation.
 
-
 ## Common operations
-This section illustrates the default handling of the most common events and state transitions in a simple way. For this reason, the events are considered to occur in isolation, without other events interfering with the current handling. Thus, all state transitions are applied to the `currentState` and not to the `nextState`. Once an operation is successful, the final transition happens. In this case, the `Action.currentState`  is set to the value of `Action.nextState`. This means, that the default value of `nextState` is always set to what is expected in case of a clean execution without any distracting events. To prevent tedious formulations in the following paragraphs, we speak of state transitions on `Action`, even though the actual transition occurs on the instance variable `AbstractActionState Action.currentState`
+In general, events influence the `currentState` of a file and define future operations this way. The `nextState` defines the state of the file after successfully concluding the operation corresponding to the `currentState`. Thus, the `nextState` is mostly of type `EstablishedState`. For the reasoning behind the `nextState`, check TODO. 
+This section illustrates the default handling of the most common events and state transitions in a simple way. For this reason, the events are considered to occur in isolation, without other events interfering with the current handling. Once an operation is successful, the final transition to the `nextState` happens.
 
 ### Locally add a file
-An `Action` is created for this file and is in the `InitialState` (INIT) by default. The local create event (lc) leads to a transition into the `LocalCreateState` (LC). When the file is successfully added to Hive2Hive, i.e. no `ExecutionException` is thrown, the `Action.currentState`  is set to the value of `Action.nextState`. In our case, this is the `EstablishedState`.
+An `Action` is created for this file and is in the `InitialState` (INIT) by default. The local create event (lc) leads to a transition into the `LocalCreateState` (LC). When the file is successfully added to Hive2Hive, i.e. no `ExecutionException` is thrown, the `currentState` of the file is set to the value of `nextState` (NEXT). In our case, this is the `EstablishedState` (EST).
 
 ![transitions when adding a file locally](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/localcreate.PNG)
 
 ### Locally soft-delete a file (remove from selective synchronization)
-The `Action` is assumed to be in the `EstablishedState` (EST). The event leads to a transition into the `InitialState` (INIT). No network-sensitive operation has to be done.
+The file is assumed to be in the `EstablishedState` (EST). The event leads to a transition into the `InitialState` (INIT). No network-sensitive operation has to be done.
 
 ![local soft-delete illustration](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/softdelete.PNG)
 
 ### Locally update a file
-The `Action` is in the `EstablishedState` (EST), receives a local update event (lu), and transitions to the `LocalUpdateState` (LU). When the upload of the new file version is successful, the action transitions back to the `EstablishedState`.
+The file is in the `EstablishedState` (EST), receives a local update event (lu), and transitions to the `LocalUpdateState` (LU). When the upload of the new file version is successful, the file transitions back to the `EstablishedState`.
 
 ![local update illustration](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/localupdate.PNG)
 
 ### Locally hard-delete a file (remove it completely from the network)
-The `Action` is in the `EstablishedState` (EST), receives a local hard delete event (ldh) and transitions into the `LocalHardDelete` (LHD) state. Since this event is not triggered by the file removal, the corresponding file has be removed now. This triggers another local delete event (ld), which does not lead to a transition. After deleting the file from the Hive2Hive network, the `Action`'s state changes theoretically to the `InitialState` (INIT). Since the object is not in the `FileTree` anymore and no further references to this action are expected, the change should have no relevance.
+The file is in the `EstablishedState` (EST), receives a local hard delete event (ldh) and transitions into the `LocalHardDelete` (LHD) state. Since this event is not triggered by the file removal, the corresponding file has be removed now. This triggers another local delete event (ld), which does not lead to a transition. After deleting the file from the Hive2Hive network, the file's state changes theoretically to the `InitialState` (INIT). Since the object is not in the `FileTree` anymore and no further references to this action are expected, the change should have no relevance.
 
 ![local hard-delete illustration](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/localharddelete.PNG)
 
 ### Locally move a file
-The `Action` of the source file of the move operation is in the `EstablishedState` (EST) and experiences a local delete event (ld), the deleted file is memorized in `SetMultimap<String, FileComponent> FileTree.deletedByContentHash` mapping `FileComponent`s to content hashes as a possible candidate for a move operation. The `Action` itself is in the `InitialState` (INIT) as if a simple soft-delete occured. 
+The source file of the move operation is in the `EstablishedState` (EST) and experiences a local delete event (ld), the deleted file is memorized in `SetMultimap<String, FileComponent> FileTree.deletedByContentHash` mapping `FileComponent`s to their content hash (`String`) as possible candidate for a move operation. The file itself is in the `InitialState` (INIT) as if a simple soft-delete occured. 
 
-The destination file of the move operation is created and hence, its `Action` is in the `InitialState` (INIT), where the local create event (lc) is handled. The State Machine distinguishes between ordinary create and more complex move operations at this point. Since there is a matching move candidate in the previously mentioned `SetMultimap` (matching means the content hashs are equal and the differences of the two `AtomicLong Action.timestamp`s are minimal), a move operation is detected. In PeerWasp, move operations are generally performed on the source file. Hence, the handler calls the `handleLocalMoveEvent(Path target)` method on the source file's `Action` to signal a local move event (lm). The source file then transitions from the `InitialState` (INIT) to the `LocalMoveState` (LM) and invokes the corresponding Hive2Hive operation to transmit the move to the network. The destination file of the move operation (the one, on which the local create event was observed) is not relevant anymore, since the source was moved accordingly in the `FileTree`. Hence, the local create event (lc) can be ignored.
+The destination file of the move operation is created and hence, it's in the `InitialState` (INIT), where the local create event (lc) is handled. The State Machine distinguishes between ordinary create and more complex move operations at this point. Since there is a matching move candidate in the previously mentioned `SetMultimap` (matching means the content hashs of the files are equal and the differences of the two `AtomicLong Action.timestamp`s are minimal), a move operation is detected. In PeerWasp, move operations are generally performed on the source file. Hence, the handler calls the `handleLocalMoveEvent(Path target)` method on the source file's `Action` to signal a local move event (lm). The source file then transitions from the `InitialState` (INIT) to the `LocalMoveState` (LM) and invokes the corresponding Hive2Hive operation to transmit the move to the network. The `FileComponent` created due to the local create event of the move operation is not relevant anymore, since the source is moved accordingly in the `FileTree` to that location anyways. Hence, the local create event (lc) can be ignored.
 
 ![local move illustration](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/localmove.PNG)
 
 ### File is added remotely
-A remote create event (rc) occurs and the `Action` for this file is created. Thus, the event is handled in the `InitialState` (INIT), leading to a transition into the `RemoteCreateState`. The file is downloaded from the network. Once the download is complete, the action changes into the `EstablishedState` (EST). This operation always leads to a local create event (lc) since a new file appears in the file system. The local create event can occur either before or after the operation is considered as concluded, as the timing of this events is non-deterministic. As it does not change either of `RemoteCreateState` (RC) or `EstablishedState` (EST), the timing does not matter in this case at all.
+A remote create event (rc) occurs and the `Action` for this file is created. Thus, the event is handled in the `InitialState` (INIT), leading to a transition into the `RemoteCreateState`. The file is downloaded from the network. Once the download is complete, the file changes into the `EstablishedState` (EST). This operation always leads to a local create event (lc) since a new file appears in the file system. The local create event can occur either before or after the operation is considered as concluded, as the timing of this events is non-deterministic. As it does not change either of `RemoteCreateState` (RC) or `EstablishedState` (EST), the timing does not matter in this case at all.
 
 ![remote add illustration](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/remotecreate.PNG)
 
 ### File is updated remotely
-This event is handled equally as the remote create. The only difference is that the `Action` is assumed to be in the `EstablishedState` (EST) already, and then transitions into the `RemoteUpdateState` (RU) if a remote update event (ru) occurs. When the download of the new version conclues, the `EstablishedState` (EST) is restored. Again, there might occur a local update event (lu) in both states, depending on the sequence of the events. In the worst case, this triggers a local update operation. Since Hive2Hive compares the file contents in this case and aborts if nothing has changed, this is not a severe issue.
+This event is handled equally as the remote create. The only difference is that the file is assumed to be in the `EstablishedState` (EST) already, and then transitions into the `RemoteUpdateState` (RU) if a remote update event (ru) occurs. When the download of the new version conclues, the `EstablishedState` (EST) is restored. Again, there might occur a local update event (lu) in both states, depending on the sequence of the events. In the worst case, this triggers a local update operation. Since Hive2Hive compares the file contents in this case and aborts if nothing has changed, this is not a severe issue.
 ![remote update illustration](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/remoteupdate.PNG)
 
 ### File is moved remotely
-A remote move does not require any kind of network interactive operation, but only a local move. As this handling is straight forward, no particular state is required. Before the file is moved on the harddisk, the `FileComponent` of the file is moved in the `FileTree`. This has the convenient side effect that the delete and create event (ld/lc) introduced by the move operation on the file system are not mistaken as a local move operation. This is because the `Action` on which the local create event (lc) occurs is not in the `InitialState` (but e.g. in the `EstablishedState`, in which the handling of the local create event has no effect), and the source file is already removed from the `FileTree`.
+A remote move does not require any kind of network interactive operation, but only a local move. As this handling is straight forward, no particular state is required. Before the file is moved on the harddisk, the `FileComponent` of the file is moved in the `FileTree`. This has the convenient side effect that the delete and create event (ld/lc) introduced by the move operation on the file system are not mistaken as a local move operation. This is because the file on which the local create event (lc) occurs is not in the `InitialState` (but e.g. in the `EstablishedState`, in which the handling of the local create event has no effect), and the source file is already removed from the `FileTree`.
 
 ![remote update illustration](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/remoteupdate.PNG)
 

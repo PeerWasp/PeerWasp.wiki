@@ -5,6 +5,8 @@ The following section provides bullet points summarizing the handling of the var
 * [[Handlers|fileeventmanager#handlers]]
   * [[public void onLocalFileModified(final Path path)|fileeventmanager#public-void-onLocalFileModified]]
 
+***
+
 ###Handlers
 
 **public void onLocalFileCreated(final Path path)**

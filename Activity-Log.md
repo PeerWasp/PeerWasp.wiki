@@ -34,7 +34,7 @@ The `ActivityController` and the JavaFX code in `/resources/view/activity/Main.f
 The layout of individual activity items is determined by the `ActivityItemCell`.
 
 ## Extending the Activity Log
-If more events are desired, the following steps should be followed to extend the activity log:
+If additional events are desired, the following steps should be followed in order to extend the activity log:
 1. create a message listener interface that specifies the events that are published by the component
 2. create a collector implementing the message listener interface
 3. the collector should transform received messages into `ActivityItem`s.

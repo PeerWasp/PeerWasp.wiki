@@ -30,7 +30,7 @@ There is actually a State Machine for each file, and the state of the file is de
 
 ## States
 The State Machine defines the following 8 states for files:
-* `InitialState`: Used for new, locally created files, and for soft-deleted files.
+* [[InitialState|initialstate]]: Used for new, locally created files, and for soft-deleted files.
 * `EstablishedState`: Used as a default if no unhandled events exist for a file.
 * `LocalCreateState`: Used for new, locally created files, after the local create event was handled in the `InitialState` but before the upload to Hive2Hive completes.
 * `LocalUpdateState`: Used for previously uploaded files, whose content changed locally.

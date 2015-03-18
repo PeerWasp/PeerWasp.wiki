@@ -1,0 +1,1 @@
+* EstablishedState: This state is the default if no unhandled events exist for a file. Files without pending operations are in the EstablishedState. Thus, there is no final operation to do.

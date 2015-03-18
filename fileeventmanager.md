@@ -3,7 +3,7 @@ The `FileEventManager` is the connection between event sources like the `FolderW
 The following section provides bullet points summarizing the handling of the various events from the `FileEventManager`'s perspective.
 
 * [[Handlers|fileeventmanager#handlers]]
-  * [[public void onLocalFileModified(final Path path)|fileeventmanager#public-void-onlocalfilemodified(final Path path)]]
+  * [[public void onLocalFileModified(final Path path)|fileeventmanager#public-void-onlocalfilemodified(final-Path-path)]]
 
 ###Handlers
 

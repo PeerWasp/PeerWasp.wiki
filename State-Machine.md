@@ -1,5 +1,22 @@
 The State Machine is an important component of the PeerWasp core. It is used to provide a state for each file in the user's PeerWasp folder to decide how upcoming file events have to be handled.
 
+* [[ Important introductive remark|state-machine#important-introductive-remark]]
+* [[User Management|overall-concept#user-management]]
+  * [[User Profile|overall-concept#user-profile]]
+  * [[User Locations|overall-concept#user-locations]]
+* [[File Management|overall-concept#file-management]]
+  * [[File Tree|overall-concept#file-tree]]
+    * [[File Index|overall-concept#file-index]]
+      * [[MD5 Version Hash|overall-concept#md5-version-hash]]
+    * [[Folder Index|overall-concept#folder-index]]
+      * [[Sharer List|overall-concept#sharer-list]]
+  * [[Meta File|overall-concept#meta-file]]
+    * [[File Version|overall-concept#file-version]]
+    * [[File Chunk|overall-concept#file-chunk]]
+* [[Hive2Hive Model|overall-concept#hive2hive-model]]
+
+***
+
 ## Important introductive remark
 There is written quite a lot about "state transitions" throughout this page. Such a state transition actually happens generally on the `currentState` in the `Action` of a particular `FileComponent`. To prevent tedious formulations with a lot of in-code expressions, we just talk about transitions of the "state of a file" in the following sections.
 

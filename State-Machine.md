@@ -2,6 +2,7 @@ The State Machine is an important component of the PeerWasp core. It is used to 
 
 * [[Important introductive remark|state-machine#important-introductive-remark]]
 * [[The bigger picture|state-machine#the-bigger-picture]]
+* [[General information|state-machine#general-information]]
 * [[States|state-machine#states]]
 * [[State changing policy|state-machine#state-changing-policy]]
 * [[State transitions in common operations|state-machine#state-transitions-in-common-operations]]
@@ -27,6 +28,9 @@ The State Machine is implemented using the [state pattern](http://en.wikipedia.o
 * Concrete State: All other states, like `LocalCreateState`
 
 There is actually a State Machine for each file, and the state of the file is defined by `AbstractActionState currentState` in `Action`. Files and folders are represented in PeerWasp using the interface `FileComponent` as discussed here. The `FileComponent` is a complete representation of a the file in the `FileTree` with a path, a content hash, children in case of a folder, and so on. The `Action` is only used to separate and encapsulate the file's state from the `FileComponent`. Hence, there is a `FileComponent` and an `Action` for each file. There is a one-to-one mapping between these instances expressed by mutual references. 
+
+## General information
+The state machine is complex due to the large number of possible states and events. The states and events are named by the source of the event (local / remote) and the operation (create / delete / update / move). Since most file system events result in a different operation to be performed, there is one state for almost every possible operation happening on the local file system or reported from the network. Exceptions are the remote delete and remote move operations. Since they don’t imply a network operation but only a change in the local file system, they can be handled instantly and don’t need their own states. States are only defined for events that eventually lead to some kind of network operation. The whole purpose of aggregating events in an evolving state is to figure out which network operation has to be performed to achieve the desired goal of the user while keeping both the network and the local filesystem in a well defined state.
 
 ## States
 The State Machine defines the following 8 states for files:

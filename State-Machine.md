@@ -67,26 +67,41 @@ An action is created for this file and is in the InitialState by default. The lo
 ### Locally soft-delete a file (remove from selective synchronization)
 The action is assumed to be in the EstablishedState. The event leads to a transition into the InitialState. No network-sensitive operation has to be done.
 
+![local soft-delete illustration](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/softdelete.PNG)
+
 ### Locally update a file
-The action is in the EstablishedState, receives a local update event, and transitions to the LocalUpdateState. When the upload of the new file version is successful, the action transitions back to the EstablishedState
+The action is in the EstablishedState, receives a local update event, and transitions to the LocalUpdateState. When the upload of the new file version is successful, the action transitions back to the EstablishedState.
+
+![local update illustration](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/localupdate.PNG)
 
 ### Locally hard-delete a file (remove it completely from the network)
 The action is in the EstablishedState, receives a local hard delete event and transitions into the LocalHardDelete state. Since this event is not triggered by the file removal, the corresponding file has be removed now. This triggers another local delete event, which does not lead to a transition. After deleting the file from the Hive2Hive network, the action's state changes theoretically to the InitialState. Since the object is not in the File Tree anymore and no further references to this action are expected, the change should have no relevance.
+
+![local hard-delete illustration](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/localharddelete.PNG)
 
 ### Locally move a file
 The source file of the move operation is in the EstablishedState and experiences a local delete event, the deleted file is memorized in a SetMultimap mapping FileComponents to content hashes in FileTree as a possible candidate for a move operation. The action itself is in the InitialState as if a simple soft-delete occured. 
 
 The destination file of the move operation is created and hence, in the InitialState, where the local create event is handled. The State Machine distinguishes between ordinary create and move operations at this point. Since there is a matching move candidate in the previously mentioned SetMultimap (matching means the content hashs are equal and the time stamps of the two Action objects are minimal), a move operation is detected. In PeerWasp, move operations are generally performed on the source file. Hence, the handler calls the handleLocalMove() method on the source to signal a local move event. The source file then transitions from the InitialState to the LocalMoveState and invokes the corresponding Hive2Hive operation to transmit the move to the network. The destination file of the move operation (the one, on which the local create event was observed) is not relevant anymore, since the source was moved accordingly in the FileTree.
 
+![local move illustration](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/localmove.PNG)
+
 ### File is added remotely
 A remote create event occurs and the action for this file is created. The event is handled in the InitialState. The file is downloaded from the network. Once the download is complete, the action changes into the EstablishedState
+
+![remote add illustration](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/remotecreate.PNG)
 
 ### File is updated remotely
 This event is handled equally as the remote create. The only difference is that the action is assumed to be in the EstablishedState already, and then transistions into the Remote update state. When the download of the new version conclues, the EstablishedState is restored.
 
+![remote update illustration](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/remoteupdate.PNG)
+
 ### File is moved remotely
 A remote move does not require any kind of network interactive operation, but only a local move. As this handling is straight forward, no particular state is required. Before the file is moved on the harddisk, the file component is moved in the file tree. This has the convenient side effect that the delete and create event introduced by the move operation on the file system are not mistaken as a local move operation. This is because the action on which the local create event occurs is not in the InitialState (but e.g. in the EstablishedState, in which the handling of the local create event has no effect), and the source file is already removed from the file tree.
+
+![remote update illustration](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/remoteupdate.PNG)
 
 ### File is hard-deleted remotely
 This event corresponds to a hard-delete on another device. Thus, the file has to be removed from the network and all devices. Since there results no network interaction from the handling of this event, there is no RemoteDeleteState. Instead, the file is just removed from the file tree and the hard disk
 
+![remote delete illustration](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/remotedelete.PNG)

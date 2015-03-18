@@ -1,19 +1,19 @@
 The State Machine is an important component of the PeerWasp core. It is used to provide a state for each file in the user's PeerWasp folder to decide how upcoming file events have to be handled.
 
-* [[ Important introductive remark|state-machine#important-introductive-remark]]
-* [[User Management|overall-concept#user-management]]
-  * [[User Profile|overall-concept#user-profile]]
-  * [[User Locations|overall-concept#user-locations]]
-* [[File Management|overall-concept#file-management]]
-  * [[File Tree|overall-concept#file-tree]]
-    * [[File Index|overall-concept#file-index]]
-      * [[MD5 Version Hash|overall-concept#md5-version-hash]]
-    * [[Folder Index|overall-concept#folder-index]]
-      * [[Sharer List|overall-concept#sharer-list]]
-  * [[Meta File|overall-concept#meta-file]]
-    * [[File Version|overall-concept#file-version]]
-    * [[File Chunk|overall-concept#file-chunk]]
-* [[Hive2Hive Model|overall-concept#hive2hive-model]]
+* [[Important introductive remark|state-machine#important-introductive-remark]]
+* [[The bigger picture|state-machine#the-bigger-picture]]
+* [[States|state-machine#states]]
+* [[State changing policy|state-machine#state-changing-policy]]
+* [[State transitions in common operations|state-machine#state-transitions-in-common-operations]]
+  * [[Locally add a file|state-machine#common-operations]]
+  * [[Locally soft-delete a file|state-machine#locally-soft-delete-a-file]]
+  * [[Locally update a file|state-machine#locally-update-a-file]]
+  * [[Locally hard-delete a file|state-machine#locally-hard-delete-a-file]]
+  * [[Locally move a file|state-machine#locally-move-a-file]]
+  * [[File is added remotely|state-machine#file-is-added-remotely]]
+  * [[File is updated remotely|state-machine#file-is-updated-remotely]]
+  * [[File is hard-deleted remotely|state-machine#file-is-hard-deleted-remotely]]
+  * [[File is moved remotely|state-machine#file-is-moved-remotely]]
 
 ***
 
@@ -55,7 +55,7 @@ destination of move operation to download the file. This file is not relevant an
 **6. To be removed.**
 7. If a remote hard-delete event happens on a file in the `LocalMoveState`, a local create event is issued instead at the destination of the move. This can be done since the file is not known in the network anymore due to the delete operation.
 
-## Common operations
+## State transitions in common operations
 In general, events influence the `currentState` of a file and define future operations this way. The `nextState` defines the state of the file after successfully concluding the operation corresponding to the `currentState`. Thus, the `nextState` is mostly of type `EstablishedState`. For the reasoning behind the `nextState`, check TODO. 
 This section illustrates the default handling of the most common events and state transitions in a simple way. For this reason, the events are considered to occur in isolation, without other events interfering with the current handling. Once an operation is successful, the final transition to the `nextState` happens.
 
@@ -93,10 +93,6 @@ A remote create event (rc) occurs and the `Action` for this file is created. Thu
 
 ### File is updated remotely
 This event is handled equally as the remote create. The only difference is that the file is assumed to be in the `EstablishedState` (EST) already, and then transitions into the `RemoteUpdateState` (RU) if a remote update event (ru) occurs. When the download of the new version conclues, the `EstablishedState` (EST) is restored. Again, there might occur a local update event (lu) in both states, depending on the sequence of the events. In the worst case, this triggers a local update operation. Since Hive2Hive compares the file contents in this case and aborts if nothing has changed, this is not a severe issue.
-![remote update illustration](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/remoteupdate.PNG)
-
-### File is moved remotely
-A remote move does not require any kind of network interactive operation, but only a local move. As this handling is straight forward, no particular state is required. Before the file is moved on the harddisk, the `FileComponent` of the file is moved in the `FileTree`. This has the convenient side effect that the delete and create event (ld/lc) introduced by the move operation on the file system are not mistaken as a local move operation. This is because the file on which the local create event (lc) occurs is not in the `InitialState` (but e.g. in the `EstablishedState`, in which the handling of the local create event has no effect), and the source file is already removed from the `FileTree`.
 
 ![remote update illustration](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/remoteupdate.PNG)
 
@@ -104,3 +100,8 @@ A remote move does not require any kind of network interactive operation, but on
 This event (rd) corresponds to a hard-delete on another device. Thus, the file has to be removed from the network and all devices. Since there results no network interaction from the handling of this event, there is no "RemoteDeleteState". Instead, the file is just removed from the file tree and the hard disk. The end state is set to `InitialState`.
 
 ![remote delete illustration](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/remotedelete.PNG)
+
+### File is moved remotely
+A remote move does not require any kind of network interactive operation, but only a local move. As this handling is straight forward, no particular state is required. Before the file is moved on the harddisk, the `FileComponent` of the file is moved in the `FileTree`. This has the convenient side effect that the delete and create event (ld/lc) introduced by the move operation on the file system are not mistaken as a local move operation. This is because the file on which the local create event (lc) occurs is not in the `InitialState` (but e.g. in the `EstablishedState`, in which the handling of the local create event has no effect), and the source file is already removed from the `FileTree`.
+
+![remote update illustration](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/remoteupdate.PNG)

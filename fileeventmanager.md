@@ -3,23 +3,29 @@ The `FileEventManager` is the connection between event sources like the `FolderW
 The following section provides bullet points summarizing the handling of the various events from the `FileEventManager`'s perspective.
 
 * [[Handlers|fileeventmanager#handlers]]
-  * [[public void onLocalFileCreated(final Path path)|fileeventmanager#public-void-onlocalfilecreatedfinal-path-path]]
-  * [[public void onLocalFileModified(final Path path)|fileeventmanager#public-void-onlocalfilemodifiedfinal-path-path]]
-  * [[public void onLocalFileDeleted(final Path path)|fileeventmanager#public-void-onlocalfiledeletedfinal-path-path]]
-  * [[public void onLocalFileHardDeleted(final Path path)|fileeventmanager#public-void-onlocalfileharddeletedfinal-path-path]]
-  * [[public void onLocalFileSoftDeleted(final Path path)|fileeventmanager#public-void-onfilesoftdeletedfinal-path-path]]
-  * [[public void onFileSynchronized(final Path path, boolean isFolder)|fileeventmanager#public-void-onfilesynchronizedfinal-path-path-boolean-isfolder]]
-  * [[public synchronized void onFileAdd(final IFileAddEvent fileEvent)|fileeventmanager#public-synchronized-void-onfileaddfinal-ifileaddevent-fileevent]]
-  * [[public void onFileDelete(final IFileDeleteEvent fileEvent)|fileeventmanager#public-void-onfiledeletefinal-ifiledeleteevent-fileevent]]
-  * [[public void onFileUpdate(final IFileUpdateEvent fileEvent)|fileeventmanager#public-void-onfileupdatefinal-ifileupdateevent-fileevent]]
-  * [[public void onFileMove(final IFileMoveEvent fileEvent)|fileeventmanager#public-void-onfilemovefinal-ifilemoveevent-fileevent]]
-  * [[public void onFileShare(final IFileShareEvent fileEvent)|fileeventmanager#public-void-onfileshareifileshareevent-fileevent]]
-  * [[public void onForceSync(ForceSyncMessage message) and|fileeventmanager#public-void-onforcesyncforcesyncmessage-message-and]]
-  * [[public void onForceSyncComplete(ForceSyncCompleteMessage message)|fileeventmanager#public-void-onforcesynccompleteforcesynccompletemessage-message]]
+  * [[FolderWatchService|fileeventmanager#folderwatchservice]]
+    * [[public void onLocalFileCreated(final Path path)|fileeventmanager#public-void-onlocalfilecreatedfinal-path-path]]
+    * [[public void onLocalFileModified(final Path path)|fileeventmanager#public-void-onlocalfilemodifiedfinal-path-path]]
+    * [[public void onLocalFileDeleted(final Path path)|fileeventmanager#public-void-onlocalfiledeletedfinal-path-path]]
+    * [[public void onLocalFileHardDeleted(final Path path)|fileeventmanager#public-void-onlocalfileharddeletedfinal-path-path]]
+  * [[MessageBus|fileeventmanager#messagebus]]
+    * [[public synchronized void onFileAdd(final IFileAddEvent fileEvent)|fileeventmanager#public-synchronized-void-onfileaddfinal-ifileaddevent-fileevent]]
+    * [[public void onFileDelete(final IFileDeleteEvent fileEvent)|fileeventmanager#public-void-onfiledeletefinal-ifiledeleteevent-fileevent]]
+    * [[public void onFileUpdate(final IFileUpdateEvent fileEvent)|fileeventmanager#public-void-onfileupdatefinal-ifileupdateevent-fileevent]]
+    * [[public void onFileMove(final IFileMoveEvent fileEvent)|fileeventmanager#public-void-onfilemovefinal-ifilemoveevent-fileevent]]
+    * [[public void onFileShare(final IFileShareEvent fileEvent)|fileeventmanager#public-void-onfileshareifileshareevent-fileevent]]
+    * [[public void onForceSync(ForceSyncMessage message) and|fileeventmanager#public-void-onforcesyncforcesyncmessage-message-and]]
+    * [[public void onForceSyncComplete(ForceSyncCompleteMessage message)|fileeventmanager#public-void-onforcesynccompleteforcesynccompletemessage-message]]
+  * [[Selective synchronization|fileeventmanager#selective-synchronization]]
+    * [[public void onLocalFileSoftDeleted(final Path path)|fileeventmanager#public-void-onfilesoftdeletedfinal-path-path]]
+    * [[public void onFileSynchronized(final Path path, boolean isFolder)|fileeventmanager#public-void-onfilesynchronizedfinal-path-path-boolean-isfolder]]
 
 ***
 
-###Handlers
+##Handlers
+This section describes the event handlers in the `FileEventManager` grouped by the source of the event.
+
+##`FolderWatchService`
 
 ####public void onLocalFileCreated(final Path path)
 
@@ -66,24 +72,8 @@ Occurs when the user decides to hard-delete a file using the context menus in th
 
 ***
 
-####public void onFileSoftDeleted(final Path path)
-
-Triggered by the user using the view "Settings > Synchronization" by unchecking checkboxes, and confirming with "Accept". This handler deletes the corresponding file or folder recursively.
-
-1. Get the `FileComponent` from the `FileTree`
-2. Set the `FileComponent` to soft-deleted (`fileComponent.setIsSynchronized(false)`)
-3. Delete the files on the hard-disk. This generate local delete events, which invoke the `FileEventManager.onLocalFileDeleted(final Path)` discussed above.
-
-***
-
-####public void onFileSynchronized(final Path path, boolean isFolder)
-Triggered by the user in the view "Settings > Synchronization" by re-checking unchecked checkboxes, and confirming with "Accept." 
-
-1. Get the `FileComponent` from the `FileTree`
-2. Set the `FileComponent` to synchronized (`fileComponent.setIsSynchronized(true)`)
-3. Trigger the `onFileAdd(FileAddEvent)` to fake a remote create event and initiate the download of the file.
-
-***
+###Events from the `MessageBus`
+Events are transmitted over the `MessageBus` usually originate from the Hive2Hive framework or PeerWasp GUI components.
 
 ####public synchronized void onFileAdd(final IFileAddEvent fileEvent)
 
@@ -136,3 +126,23 @@ Triggered when another PeerWasp uses shares a folder with this user. Sharing in 
 ####public void onForceSyncComplete(ForceSyncCompleteMessage message)
 
 These two handlers are called by the `ForceSyncHandler` and initialize (or conclude) the force synchronization phase. This is important as events occuring during that phase are not handled the same way in the `FileEventManager`.
+
+### Selective synchronization
+These handlers are used in the `Synchronization`, which is the presenter of the view "Settings > Synchronization" to translate changes in the selective synchronization into file events to either download or locally delete files.
+
+####public void onFileSoftDeleted(final Path path)
+
+Triggered by the user using the view "Settings > Synchronization" by unchecking checkboxes, and confirming with "Accept". This handler deletes the corresponding file or folder recursively.
+
+1. Get the `FileComponent` from the `FileTree`
+2. Set the `FileComponent` to soft-deleted (`fileComponent.setIsSynchronized(false)`)
+3. Delete the files on the hard-disk. This generate local delete events, which invoke the `FileEventManager.onLocalFileDeleted(final Path)` discussed above.
+
+***
+
+####public void onFileSynchronized(final Path path, boolean isFolder)
+Triggered by the user in the view "Settings > Synchronization" by re-checking unchecked checkboxes, and confirming with "Accept." 
+
+1. Get the `FileComponent` from the `FileTree`
+2. Set the `FileComponent` to synchronized (`fileComponent.setIsSynchronized(true)`)
+3. Trigger the `onFileAdd(FileAddEvent)` to fake a remote create event and initiate the download of the file.

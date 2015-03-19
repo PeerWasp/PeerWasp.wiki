@@ -83,11 +83,12 @@ In order to debug the shell extension, register the extension in the registry an
 ### HTTP Server for Development
 
 There is a simple python based HTTP server that can be used during development and for debugging purposes. It prints JSON requests to standard output. 
-Run (python3 required):
+
+- Run (python3 required):
 
 ```python.exe .\Utils\httpserver.py localhost 30000 ```
 
-shutdown the server with: 
+- shutdown the server with: 
 
 ```CTRL+C ```
 

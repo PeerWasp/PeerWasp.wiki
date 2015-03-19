@@ -15,9 +15,9 @@ The following figure depicts the architecture of the server component and the pa
 ### Configuration
 
 ## Example: Recover File
-- File to recover: `/home/user/PeerWasp/myfile.txt`
-- URL of Server: `http://localhost:30000/contextmenu/versions`
-- Request: 
+* File to recover: `/home/user/PeerWasp/myfile.txt`
+* URL of Server: `http://localhost:30000/contextmenu/versions`
+* Request: 
     * HTTP POST request 
     * Header field `Content-Type` set to `application/json`
     * Request payload:

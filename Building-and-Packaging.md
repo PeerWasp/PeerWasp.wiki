@@ -1,12 +1,15 @@
 # Packaging and Windows Installer
 
 ## Requirements
-- Note: build script is taylored to Windows x64 
-- [Inno Setup 5] (http://www.jrsoftware.org/isinfo.php): install the *QuickStart Pack*.
+In order to package the application and create the installer for distribution, the following additional software is required. 
+
+Note: build script is taylored to Windows x64 
+
 - [ant] (https://ant.apache.org/): extract and include ```/bin``` folder in ```PATH``` variable.
 - [maven] (https://maven.apache.org/): extract and include ```/bin``` folder in ```PATH``` variable.
-- [launch4j] (http://launch4j.sourceforge.net/): install the Launch4j Executable Wrapper.
 - [Visual C++] (http://www.visualstudio.com/): Microsoft Visual Studio environment with Visual C++ 2013 compiler.
+- [launch4j] (http://launch4j.sourceforge.net/): install the Launch4j Executable Wrapper.
+- [Inno Setup 5] (http://www.jrsoftware.org/isinfo.php): install the *QuickStart Pack*.
 
 ## Build Windows installer
 Creating the installer works as follows. In general, the ant build script is responsible for the coordination of all subtasks. First, the Java code is compiled and a jar package is created (using *maven*). Furthermore, all Java dependencies are copied into an external folder (```lib/```).

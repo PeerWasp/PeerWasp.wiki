@@ -15,6 +15,7 @@
       * [[EstablishedState|establishedstate]]
       * [[InitialState|initialstate]]
       * [[RemoteCreateState|remotecreatestate]]
+      * [[RemoteUpdateState|remoteupdatestate]]
     * [[FileComponentQueue|filecomponentqueue]]
     * [[ActionExecutor|actionExecutor]]
   * [[Force synchronization|force-synchronization]]

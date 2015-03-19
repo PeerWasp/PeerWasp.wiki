@@ -25,9 +25,12 @@ The following section provides bullet points summarizing the handling of the var
 
 ##Properties
 
-`Set<Path> pendingEvents`: used to store events which occur during the [[force synchronization phase|force-synchronizatio]]
-`Set<Path> failedOperations`: used to store files with failed operations. Primarily used for GUI feedback (tray icon indicates failed operations if this set is not empty)
+`Set<Path> pendingEvents`: used to store events which occur during the [[force synchronization phase|force-synchronization]].
+
+`Set<Path> failedOperations`: used to store files with failed operations. Primarily used for GUI feedback (tray icon indicates failed operations if this set is not empty).
+
 `FileTree fileTree`: reference to the file tree, needed to get the `FileComponent` to which a event belongs.
+
 `FileComponentQueue fileComponentQueue`: stores `FileComponents` with pending operations resulting from previously handled events.
 
 ##Handlers

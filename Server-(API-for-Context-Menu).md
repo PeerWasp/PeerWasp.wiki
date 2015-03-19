@@ -5,13 +5,27 @@ The following figure depicts the architecture of the server component and the pa
 
 ![Server Architecture Overview](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/server.png)
 
-### Clients 
 
 ### Server and Servlets
 
 ### Handlers
 
+### Clients 
+
 ### Configuration
 
-## Extending API
+## Example: Recover File
+- File to recover: `/home/user/PeerWasp/myfile.txt`
+- URL of Server: `http://localhost:30000/contextmenu/versions`
+- Request: 
+    * HTTP POST request 
+    * Header field `Content-Type` set to `application/json`
+    * Request payload:
 
+    ```json
+    {
+        "path":"/home/user/PeerWasp/myfile.txt"
+    }
+    ```
+
+## Extending API

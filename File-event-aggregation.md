@@ -2,9 +2,10 @@ File event aggregation is a core concept in PeerWasp. The idea behind file event
 
 * [[Why we aggregate events|file-event-aggregation#why-we-aggregate-events]]
 * [[Implementation|file-event-aggregation#implementation]]
-  *[[Event sources|file-event-aggregation#event-sources]]
-  *[[State Machine|file-event-aggregation#state-machine]]
-  *[[ActionExecutor|file-event-aggregation#actionexecutor]]
+  * [[Event sources|file-event-aggregation#event-sources]]
+  * [[FileEventManager|file-event-aggregation#fileeventmanager]]
+  * [[State Machine|file-event-aggregation#state-machine]]
+  * [[ActionExecutor|file-event-aggregation#actionexecutor]]
 
 #Why we aggregate events
 

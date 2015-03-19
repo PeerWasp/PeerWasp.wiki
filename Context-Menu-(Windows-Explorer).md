@@ -72,7 +72,7 @@ Thus, the extension has to know the port where the HTTP server is listening at r
 
 ```HKCU\Software\PeerWasp\api_server_port ```
 
-Thus, create and set it to a valid port (integer), e.g. 30000. Alternatively, use the provided .reg file: 
+Thus, create and set it to a valid port (integer), e.g. 30000. Alternatively, use the provided `.reg` file: 
 
 ```regedit .\Utils\registry\api_server_port.reg ```
 

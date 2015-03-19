@@ -11,9 +11,10 @@
     * [[FileEventManager|fileeventmanager]]
     * [[State Machine|state-machine]]
       * [[Action|action]]
+      * [[EstablishedState|establishedstate]]
     * [[FileComponentQueue|filecomponentqueue]]
     * [[ActionExecutor|actionExecutor]]
-
+  * [[Force synchronization|force-synchronization]]
 
 * [[FAQ|faq]]
 

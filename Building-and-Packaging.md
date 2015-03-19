@@ -17,7 +17,7 @@ Second, the shell extension is compiled (using the *Visual C++ Compiler*) and pa
 Next, an exe launcher for the Java application respectively the jar is created (using *launch4j*). The launcher is responsible for launching the Java VM with the correct parameters. 
 Finally, everything is wrapped in an installer (using *Inno Setup*) that can be distributed.
 
-### Create Installer - Step by Step
+### Create Installer for Windows - Step by Step
 #### Preparations and Configuration (property files) 
 - Open ```App.properties``` and set the property ```app.version``` to the current version (same as in the ```pom.xml``` file). It should have the form ```x.x.x``` (integers only).
 - Paths to additional applications (e.g. Visual Studio and Inno Setup) are specified in *.properties files. Usually, it is not required to adapt these files if default locations are used (such as C:\Program Files\\...). Otherwise, the paths should be set accordingly.
@@ -28,6 +28,16 @@ Finally, everything is wrapped in an installer (using *Inno Setup*) that can be 
 - ```cd``` into the ```build``` folder.
 - run ```ant win_package``` in order to package the application and create an installer.
 - Note: the installer works with Windows x64 and x86 and contains all files required to run on either platform. Hence, packaging must be done on a Windows x64 machine due to 64-bit compilation.
+
+### Java Package without Installer
+Maven can be used to create a simple Java package (.jar) without an installer and without the shell extension. 
+
+Run: 
+```
+mvn package -DskipTests
+```
+
+The package will be created in the `target/` folder. Furthermore, all further Java dependencies are copied into the `lib/` folder. 
 
 ## Development
 ### Snapshots

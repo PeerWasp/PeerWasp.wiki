@@ -18,15 +18,16 @@ In `processActions()` the `executorThread` runs an endless loop to
 
 ## Treat ExecutionHandles asynchronously
 
-The thread `asyncHandlesThread` starts the Runnable `ExecutingActionHandler` to 
-1. take the first `ExecutionHandle` from the queue and wait some time for it to finish (~ some seconds)
-2. If a `TimoutException` occurs, the `Future in the `ExecutionHandle` did not conclude in time.
- 2.1. Increment the timeout counter `ExecutionHandle.incrementTimeouts()`
- 2.2. If the maximal number of acceptable timeouts is not yet reached, put the `ExecutionHandle` back to the `BlockingQueue<ExecutionHandle> asyncHandles`. Otherwise, add the path of the file to the `failedOperations` and initiate a forced synchronization procedure as described [[here|TODO]].
-3. If an `ExecutionException` occurs, determine the correct handling depending on the `ErrorCode` as described [[here|TODO]].
-2. if no exceptions occur, the execution was successful. Publish a `FileExecutionSucceededMessage` on the `MessageBus` and finalize the execution.
-  3. Set the `isUploaded()` flag to true if the file is not in the `LocalHardDeleteState`, to false otherwise.
-  4. call `Action.onSucceeded()` to cleanup it up as described [[here|TODO]].
+The thread `asyncHandlesThread` starts the Runnable `ExecutingActionHandler` to repeatedly take the first `ExecutionHandle` from the queue and wait some time for it to finish (~ some seconds).
+
+1. If a `TimoutException` occurs, the `Future` in the `ExecutionHandle` did not conclude in time.
+ 1. Increment the timeout counter `ExecutionHandle.incrementTimeouts()`
+ 2. If the maximal number of acceptable timeouts is not yet reached, put the `ExecutionHandle` back to the `BlockingQueue<ExecutionHandle> asyncHandles`
+ 3. Otherwise, add the path of the file to the `FileEventManager.failedOperations` and initiate a forced synchronization procedure as described [[here|TODO]].
+2. If an `ExecutionException` occurs, determine the correct handling depending on the `ErrorCode` as described [[here|TODO]].
+3. if no exceptions occur, the execution was successful. Publish a `FileExecutionSucceededMessage` on the `MessageBus` and finalize the execution.
+  1. Set the `isUploaded()` flag to true if the file is not in the `LocalHardDeleteState`, to false otherwise.
+  2. call `Action.onSucceeded()` to cleanup it up as described [[here|TODO]].
   3. if the `Action` changed during the last execution, put it back to the `FileEventManager.fileComponentQueue`
 
 ##Useful methods

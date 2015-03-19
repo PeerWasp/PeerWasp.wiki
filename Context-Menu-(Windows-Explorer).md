@@ -33,41 +33,40 @@ The `IContextMenu` interface specifies how the extension can add the custom menu
 The shell calls the `QueryContextMenu` method which allows adding the custom menu. Depending on the selected objects, some menu items are disabled (e.g. it is not possible to share a file or multiple folders at the same time).
 
 #### InvokeCommand
-If the user selects an operation of the menu, the shell calls `InvokeCommand`. The extension then creates a request depending on the selected files and the operation to execute.
-The request is issued to the server, which completes the task of the extension.
+If the user selects an operation of the menu, the shell calls `InvokeCommand`. The extension then creates a request depending on the selected files and the operation to be executed.
+The request is issued to the server and the responsibility for completing the operation is handed over to the Java application.
 
 ##### Communication (HTTP Requests)
-The [Casablanca C++ REST SDK](https://casablanca.codeplex.com/) is used to create HTTP POST requests with JSON payload. 
+The [Casablanca C++ REST SDK](https://casablanca.codeplex.com/) is used to create HTTP POST requests with JSON payload. It should be downloaded automatically in Visual Studio with NuGet.
 
 The port of the server is read from the Windows registry dynamically.
 
-# Server
-The server is described in detail on the following wiki page: [API Server](https://github.com/Hive2Hive/PeerBox/wiki/API-Server).
+## Server
+The server is described in detail on the following page of the wiki: [API Server](https://github.com/Hive2Hive/PeerBox/wiki/API-Server).
 
-
-
-# Context Menu Shell Extension for PeerWasp
-
+# Development 
 ## Registry Entries
-### Register Extension
-To register the extension:
+### Register / Unregister Extension
+The extension has to be registered in the Windows registry. This is usually done by the installer (i.e. for end-users). The extension can be added manually during development with the following commands executed as Administrator in a command line window.
+ 
+- To register the extension:
 
 ```regsvr32 /s ContextMenu.dll```
 
-To unregister the extension: 
+- To unregister the extension: 
 
 ```regsvr32 /s /u ContextMenu.dll```
 
-### Root path
-The extension queries the Windows registry for the root path in order to decide whether it should be visible or not. The following key is required: 
+### Root Path
+The extension queries the Windows registry for the root path in order to decide whether it should be displayed or not. The following key is required: 
 
-```HKCU\Software\PeerWasp\rootpath ```
+```HKCU\Software\PeerWasp\rootpath```
 
-Thus, create and set it to an existing path (e.g. C:\PeerWasp) or edit and use the provided .reg file:
+Thus, create and set it to an existing path (e.g. C:\PeerWasp) or edit and use the provided `.reg` file:
 
 ```regedit .\Utils\registry\rootpath.reg ```
 
-### Server port
+### Server Port
 The communication between the extension and the Java application is based on simple HTTP POST requests with JSON payload. 
 Thus, the extension has to know the port where the HTTP server is listening at runtime. The extension queries the Windows registry for the following key:
 
@@ -80,11 +79,10 @@ Thus, create and set it to a valid port (integer), e.g. 30000. Alternatively, us
 # Debugging
 In order to debug the shell extension, register the extension in the registry and set the required values in the registry (root path, server port). Afterwards, launch the Windows Explorer and attach the debugger to the process ```explorer.exe``` (Visual Studio: Debug -> Attach to Process).
 
-
 ## Helper Utilities
 ### HTTP Server for Development
 
-There is a simple python based HTTP server that can be used during development and for debugging purposes. It prints json requests to standard output. 
+There is a simple python based HTTP server that can be used during development and for debugging purposes. It prints JSON requests to standard output. 
 Run (python3 required):
 
 ```python.exe .\Utils\httpserver.py localhost 30000 ```
@@ -97,7 +95,7 @@ shutdown the server with:
 The script ```.\Utils\httpclient.py``` can be used to issue HTTP POST requests with JSON messages.
 It script sends the requests to localhost on port 30000.
 
-Example usage:
+#### Example usage:
 ```
 python httpclient.py delete /file/to/delete1.txt/file/to/delete2.txt 
 python httpclient.py versions /file/to/recover.txt

@@ -3,12 +3,12 @@ The `FileEventManager` is the connection between event sources like the `FolderW
 The following section provides bullet points summarizing the handling of the various events from the `FileEventManager`'s perspective.
 
 * [[Handlers|fileeventmanager#handlers]]
-  * [[FolderWatchService|fileeventmanager#folderwatchservice]]
+  * [[File system|fileeventmanager#file-system]]
     * [[public void onLocalFileCreated(final Path path)|fileeventmanager#public-void-onlocalfilecreatedfinal-path-path]]
     * [[public void onLocalFileModified(final Path path)|fileeventmanager#public-void-onlocalfilemodifiedfinal-path-path]]
     * [[public void onLocalFileDeleted(final Path path)|fileeventmanager#public-void-onlocalfiledeletedfinal-path-path]]
     * [[public void onLocalFileHardDeleted(final Path path)|fileeventmanager#public-void-onlocalfileharddeletedfinal-path-path]]
-  * [[MessageBus|fileeventmanager#messagebus]]
+  * [[Message bus|fileeventmanager#message-bus]]
     * [[public synchronized void onFileAdd(final IFileAddEvent fileEvent)|fileeventmanager#public-synchronized-void-onfileaddfinal-ifileaddevent-fileevent]]
     * [[public void onFileDelete(final IFileDeleteEvent fileEvent)|fileeventmanager#public-void-onfiledeletefinal-ifiledeleteevent-fileevent]]
     * [[public void onFileUpdate(final IFileUpdateEvent fileEvent)|fileeventmanager#public-void-onfileupdatefinal-ifileupdateevent-fileevent]]
@@ -25,7 +25,8 @@ The following section provides bullet points summarizing the handling of the var
 ##Handlers
 This section describes the event handlers in the `FileEventManager` grouped by the source of the event.
 
-##`FolderWatchService`
+##File System
+The file system produces events when files are created, deleted, or modified. These events are captured by the `FolderWatchService`.
 
 ####public void onLocalFileCreated(final Path path)
 
@@ -72,7 +73,7 @@ Occurs when the user decides to hard-delete a file using the context menus in th
 
 ***
 
-###Events from the `MessageBus`
+###Message bus
 Events are transmitted over the `MessageBus` usually originate from the Hive2Hive framework or PeerWasp GUI components.
 
 ####public synchronized void onFileAdd(final IFileAddEvent fileEvent)

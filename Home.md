@@ -1,3 +1,5 @@
 ![PeerWaspLogo](http://www.peerwasp.com/images/peerwasp-logo-black.png)
 
-PeerWasp is a P2P based file synchronization and sharing application and built on Hive2Hive. It provides a fully functional end-user solution, with focus on Windows platform integration, graphical user interface and Dropbox-like functionality.
+PeerWasp is a P2P based file synchronization and sharing application written in java and built on [Hive2Hive](www.hive2hive.com). It provides a fully functional end-user solution, with focus on Windows platform integration, graphical user interface and Dropbox-like functionality.
+
+The project is licensed under the [MIT License](http://opensource.org/licenses/MIT). We are delighted about every contribution!

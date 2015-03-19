@@ -60,7 +60,7 @@ The extension has to be registered in the Windows registry. This is usually done
 ### Root Path
 The extension queries the Windows registry for the root path in order to decide whether it should be displayed or not. The following key is required: 
 
-```HKCU\Software\PeerWasp\rootpath```
+```HKCU\Software\PeerWasp\rootpath ```
 
 Thus, create and set it to an existing path (e.g. C:\PeerWasp) or edit and use the provided `.reg` file:
 

@@ -13,7 +13,7 @@ The following section provides bullet points summarizing the handling of the var
   * [[public void onFileDelete(final IFileDeleteEvent fileEvent)|fileeventmanager#public-void-onfiledeletefinal-ifiledeleteevent-fileevent]]
   * [[public void onFileUpdate(final IFileUpdateEvent fileEvent)|fileeventmanager#public-void-onfileupdatefinal-ifileupdateevent-fileevent]]
   * [[public void onFileMove(final IFileMoveEvent fileEvent)|fileeventmanager#public-void-onfilemovefinal-ifilemoveevent-fileevent]]
-  * [[public void onFileShare(final IFileShareEvent fileEvent)|fileeventmanager#public-void-onfilesharefinal-ifileshareevent-fileevent]]
+  * [[public void onFileShare(final IFileShareEvent fileEvent)|fileeventmanager#public-void-onfileshareifileshareevent-fileevent]]
   * [[public void onForceSync(ForceSyncMessage message) and|fileeventmanager#public-void-onforcesyncforcesyncmessage-message-and]]
   * [[public void onForceSyncComplete(ForceSyncCompleteMessage message)|fileeventmanager#public-void-onforcesynccompleteforcesynccompletemessage-message]]
 

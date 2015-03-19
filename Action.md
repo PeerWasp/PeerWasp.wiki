@@ -28,5 +28,5 @@ updateTimeAndQueue(): Updates the timestamp of this object and updates the `File
 2. b) If the action is currently NOT executing, which can be considered as the default case, the event is completely handled on the `currentState`. For this purpose, `currentState.handle_WhateverEvent_()` is called.
 3. Finally, the lock is released.
 
-For a list of all event handlers in `Action`, click [[here|Action:-Event-Handler-Overview]]
+For a list of all event handlers in `Action`, click [[here|Event-handlers]]
 

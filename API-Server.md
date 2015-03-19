@@ -38,7 +38,11 @@ For instance, the `ShareFolderHandler` processes a request to share a folder wit
 The actual sharing of the folder is not done in the `ShareFolderHandler`, but in the `ShareFolderController` of the GUI which uses the `FileManager`.
 
 ### Configuration
-
+Servlets are created by Guice dependency injection and the [servlet extension] (https://github.com/google/guice/wiki/ServletModule). 
+The `ApiServerModule` contains the corresponding configuration of the servlets. 
+There are two details for each servlet that need to be specified in the `ApiServerModule`:
+* the binding: `bind(MyServlet.class);`
+* the association between the URL and the servlet: `serve("/my/url/pattern").with(MyServlet.class);`
 
 ## Example: Recover File
 The following setting shows the API call for recovering a file. Once the request is issued, a window will appear in which the file versions are listed. The user can select a version to recover and the file is recovered (downloaded). 

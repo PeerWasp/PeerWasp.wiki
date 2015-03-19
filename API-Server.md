@@ -14,6 +14,19 @@ Hence, each API call is a HTTP request - more precisely a HTTP POST request.
 The server is bound to `localhost`. Thus, only local connection attempts are successful. The server is listening on a port, which is searched during the initialization of the application. Since it is not possible to reserve a fixed port and the default port may already be in use, a free port is determined each time the application starts. The port is written into the application configuration file (`api_server_port`) and in the Windows registry if the application is running on Windows (`HKCU\Software\PeerWasp\api_server_port`). Furthermore, the server is running even if no user is logged in. 
 
 #### Servlets
+Servlets are responsible for processing incoming requests from clients. Each servlet has an associated URL. Furthermore, each servlets expects a specific payload, i.e. a message containing information required to process the request. As a consequence, each servlet is responsibly for one API call.
+
+For instance, the `ShareFolderServlet` responsible for the `share` call expects a `ShareMessage`, which contains the `Path` to the folder as specified by the client respectively the user.
+
+The servlets accept POST requests and require JSON payload. Thus, the `Content-Type` header field of the POST request should be set to `application/json`.
+The request payload is deserialized into Java objects (i.e. the message) using the [Google Gson](https://code.google.com/p/google-gson/) library. 
+
+Servlets perform sanity checks and validity checks on incoming requests. These checks are mainly done without relying on other components. Thus, the checks are mostly formal and ensure proper syntax of the message.
+
+As soon as a request is successfully transformed into the corresponding message, a handler instance is created, which further processes and completes the request.
+Hence, each servlet has a corresponding handler.
+For instance, the `ShareFolderServlet` delegates the request to a `ShareFolderHandler`.
+In contrast to the servlets, the handler instances are aware of the internal components such as the file manager. 
 
 ### Handlers
 

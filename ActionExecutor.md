@@ -3,16 +3,30 @@ The `ActionExecutor` is responsible for the execution of network operations that
 ##The two threads
 These two permanent and parallel tasks are performed in two separate threads.
 
-`executorThread`: checks periodically if the `FileComponent` at the head of the `FileEventManager.fileComponentQueue` is [[ready|TODO]]. In this case, it initiates the start of the desired operation by calling `execute()` on the `FileComponent`s `Action`, which in turn generates an `ExecutionHandler` for this operation. 
+`executorThread`: checks periodically if the `FileComponent` at the head of the `FileEventManager.fileComponentQueue` is ready. In this case, it initiates the start of the desired operation by calling `execute()` on the `FileComponent`s `Action`, which in turn generates an `ExecutionHandler` for this operation. 
 
 `asyncHandlesThread`: is responsible to periodically check these `ExecutionHandle`s to see if a network operation concluded, either successfully or with an error.
 
 ##Starting a network operation
 
 In `processActions()` the `executorThread` runs an endless loop to
-1. check if the `FileComponent` at the head of FileEventManager.fileComponentQueue` is ready to be executed (using `isTimerReady()`). In this case
-2. check if an execution slot is free
-3. remove the `FileComponent` from [[various data structures]] (e.g. from previously failed operations)
-4. start the next operation using the ExecutionHandle ehandle = Action.execute(IFileManager);
-5. Put `ehandle` to the `BlockingQueue<ExecutionHandle> asyncHandles`
+
+1. check if the `FileComponent` at the head of `FileEventManager.fileComponentQueue` is [[ready|TODO]] to be executed (using `isTimerReady()`) and if an execution slot is free. In this case
+2. remove the `FileComponent` from [[various data structures]] (e.g. from previously failed operations)
+3. start the next operation using the ExecutionHandle ehandle = Action.execute(IFileManager)
+4. Put `ehandle` to the `BlockingQueue<ExecutionHandle> asyncHandles`
+
+## Treat ExecutionHandles asynchronously
+
+The thread `asyncHandlesThread` starts the Runnable `ExecutingActionHandler` to 
+1. take the first `ExecutionHandle` from the queue and wait some time for it to finish (~ some seconds)
+2. If a `TimoutException` occurs, the `Future in the `ExecutionHandle` did not conclude in time.
+ 2.1. Increment the timeout counter `ExecutionHandle.incrementTimeouts()`
+ 2.2. If the maximal number of acceptable timeouts is not yet reached, put the `ExecutionHandle` back to the `BlockingQueue<ExecutionHandle> asyncHandles`. Otherwise, add the path of the file to the `failedOperations` and initiate a forced synchronization procedure as described [[here|TODO]].
+3. If an `ExecutionException` occurs, determine the correct handling depending on the `ErrorCode` as described [[here|TODO]].
+2. if no exceptions occur, the execution was successful. Publish a `FileExecutionSucceededMessage` on the `MessageBus` and finalize the execution.
+  3. Set the `isUploaded()` flag to true if the file is not in the `LocalHardDeleteState`, to false otherwise.
+  4. call `Action.onSucceeded()` to cleanup it up as described [[here|TODO]].
+  3. if the `Action` changed during the last execution, put it back to the `FileEventManager.fileComponentQueue`
+
 ##Useful methods

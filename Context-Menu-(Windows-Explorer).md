@@ -7,35 +7,38 @@ This page describes how the shell extension concept works and describes the impl
 ## Architecture
 The following figure shows the architecture of the shell extension. The extension is written in C++ and is embedded in the shell of Windows. It communicates with the server over HTTP POST requests with JSON payload.
 
-The extension is initialized when the user opens the context menu. Thus, the menu is created on demand, which allows enabling and disabling menu items depending on the context. During the initialization, the extension determines the number of files that are marked and the paths to each file or folder.
-At the end of the initialization, it must be clear whether the context menu should be shown or not. This depends on the selected files by the user as the context menu is only shown in the root path because it is not possible to perform operations on files outside this folder.
-Furthermore, the current marked objects can be used to enable and disable menu items later depending on whether a file or folder is selected and whether a single or multiple objects are selected.
-
- 
-
+In summary, the extension is initialized by the shell as soon as the user opens the context menu. The initialization determines whether the extension is further considered or not, i.e. whether the extension is enabled or not.
+In a next step, the shell queries the extension for a context menu. This allows adding custom menu elements to the context menu. 
+Finally, the shell will call invoke on the extension if the user selects a menu item of the custom menu. 
+The extension will then execute the desired operation by issuing a request to the server. 
 
 ![Context Menu Extension](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/context_menu.png)
 
 ## Implementation
 Two interfaces are crucial and have to be implemented for a context menu shell extension. 
-- [IShellExtInit](https://msdn.microsoft.com/en-us/library/windows/desktop/bb775096(v=vs.85).aspx)
-- [IContextMenu](https://msdn.microsoft.com/en-us/library/windows/desktop/bb776095(v=vs.85).aspx)
+- [IShellExtInit](https://msdn.microsoft.com/en-us/library/windows/desktop/bb775096(v=vs.85).aspx): `Initialize` method
+- [IContextMenu](https://msdn.microsoft.com/en-us/library/windows/desktop/bb776095(v=vs.85).aspx): `QueryContextMenu` and `InvokeCommand` methods
 
-### Communication (HTTP Requests)
+### IShellExtInit 
+#### Initialize
+The extension is initialized when the user opens the context menu. Thus, the menu is created on demand, which allows enabling and disabling menu items depending on the context. During the initialization, the extension determines the number of files that are marked and the actual paths to each file or folder in the user selection.
+
+At the end of the initialization it must be clear whether the context menu should be shown or not. This depends on the selected files by the user as the context menu is only shown in the root path (it would not make sense to perform operations on files outside the root folder). The current root path is read dynamically from the Windows registry.
+Furthermore, the current marked objects can be used to enable and disable menu items later depending on whether a file or folder is selected and whether a single or multiple objects are selected.
+
+### IContextMenu
+
+#### QueryContextMenu
+
+#### InvokeCommand
+
+##### Communication (HTTP Requests)
 The [Casablanca C++ REST SDK](https://casablanca.codeplex.com/) is used to create HTTP POST requests with JSON payload. 
+
+The port of the server is read from the Windows registry dynamically.
 
 # Server
 The server is described in detail on the following wiki page: [API Server](https://github.com/Hive2Hive/PeerBox/wiki/API-Server).
-
-
-
-
-
-
-
-
-
-
 
 
 ShellExtension
@@ -98,5 +101,4 @@ python httpclient.py delete /file/to/delete1.txt/file/to/delete2.txt
 python httpclient.py versions /file/to/recover.txt
 python httpclient.py share /folder/to/share
 ```
-
 

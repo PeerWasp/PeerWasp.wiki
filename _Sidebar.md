@@ -11,6 +11,7 @@
     * [[FileEventManager|fileeventmanager]]
     * [[State Machine|state-machine]]
       * [[Action|action]]
+        * [[Action: Current State and Next State|Action:-Current-State-and-Next-State]]
       * [[EstablishedState|establishedstate]]
     * [[FileComponentQueue|filecomponentqueue]]
     * [[ActionExecutor|actionExecutor]]

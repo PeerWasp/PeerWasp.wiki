@@ -10,8 +10,6 @@
 **onFailed():** Sets the `isExecuting` flag to false, but does not change the `currentState`.
 updateTimeAndQueue(): Updates the timestamp of this object and updates the `FileEventManager.fileComponentQueue` accordingly.
 
-**setCurrentState(), getCurrentState(), setNextState(), getNextState():** To maintain the `currentState` and `nextState`
-
 
 ##Maintain two states
 `Action` maintains two states concurrently, namely the `AbstractActionState currentState` and the `AbstractActionState nextState`. Once the file event eggregation is finished and the execution is started, the `currentState` cannot be changed until the execution concludes. For the reasoning behind, click [[here|current-state-and-next-state]].

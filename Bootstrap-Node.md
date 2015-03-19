@@ -15,11 +15,21 @@ mvn package -DskipTests
 ```
 
 # Run Node
-Run the following command (replace `y.y.y` with the current version): 
+There are two ways of running a node. First, an initial node can be created. An initial node does not connect to another node because it is the very first node of a network.
+Second, a node can join an existing network. Thus, an address of another node is required in order to establish a connection to the network.
+
+## Create Network (create initial node)
+Run the following command. Replace `y.y.y` with the current version:
 ```
 java -Djava.net.preferIPv4Stack=true -jar bootstrap-node-y.y.y.jar
 ```
+## Join Network (connect to existing node) 
+Run the following command. Replace `y.y.y` with the current version and specify the address of the node by replacing `address_of_the_node`:
+```
+java -Djava.net.preferIPv4Stack=true -jar bootstrap-node-y.y.y.jar address_of_the_node
+```
 
+# Notes
 `-Djava.net.preferIPv4Stack=true` ensures that the node listens on the IPv4 interface and not on IPv6 interfaces (which may be the default).
 
 

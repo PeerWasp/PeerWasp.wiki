@@ -2,6 +2,7 @@ The `FileEventManager` is the connection between event sources like the `FolderW
 
 The following section provides bullet points summarizing the handling of the various events from the `FileEventManager`'s perspective.
 
+* [[Properties|fileeventmanager#properties]]
 * [[Handlers|fileeventmanager#handlers]]
   * [[File system|fileeventmanager#file-system]]
     * [[public void onLocalFileCreated(final Path path)|fileeventmanager#public-void-onlocalfilecreatedfinal-path-path]]
@@ -21,6 +22,13 @@ The following section provides bullet points summarizing the handling of the var
     * [[public void onFileSynchronized(final Path path, boolean isFolder)|fileeventmanager#public-void-onfilesynchronizedfinal-path-path-boolean-isfolder]]
 
 ***
+
+##Properties
+
+`Set<Path> pendingEvents`: used to store events which occur during the [[force synchronization phase|force-synchronizatio]]
+`Set<Path> failedOperations`: used to store files with failed operations. Primarily used for GUI feedback (tray icon indicates failed operations if this set is not empty)
+`FileTree fileTree`: reference to the file tree, needed to get the `FileComponent` to which a event belongs.
+`FileComponentQueue fileComponentQueue`: stores `FileComponents` with pending operations resulting from previously handled events.
 
 ##Handlers
 This section describes the event handlers in the `FileEventManager` grouped by the source of the event.
@@ -68,6 +76,7 @@ Occurs when the user decides to hard-delete a file using the context menus in th
 1. Get the `FileComponent` from the `FileTree`
 2. Forward the event to its State Machine (`Action.handleLocalHardDeleteEvent()`
 
+***
 
 ###Message bus
 Events are transmitted over the `MessageBus` usually originate from the Hive2Hive framework or PeerWasp GUI components.

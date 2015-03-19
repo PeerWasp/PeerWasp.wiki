@@ -1,6 +1,10 @@
 File event aggregation is a core concept in PeerWasp. The idea behind file event aggregation is to consider a sequence of timely close events as a single event and, therefore, trigger a single operation when the aggregation concludes.
 
 * [[Why we aggregate events|file-event-aggregation#why-we-aggregate-events]]
+* [[Implementation|file-event-aggregation#implementation]]
+  *[[Event sources|file-event-aggregation#event-sources]]
+  *[[State Machine|file-event-aggregation#state-machine]]
+  *[[ActionExecutor|file-event-aggregation#actionexecutor]]
 
 #Why we aggregate events
 
@@ -16,14 +20,14 @@ is a design goal of PeerWasp to handle file events as fast as possible and preve
 #Implementation
 This section shows the different stages of the file event aggregation
 
-## Event sources
+##Event sources
 The `FolderWatchService` reports file events from the file system. The `MessageBus` is used by Hive2Hive and GUI components to publish events.
 
-## `FileEventManager`
+##FileEventManager
 The `FileEventManager` has a reference to the `FileTree` which represents the hierarchy of folders and files in the user's PeerWasp domain as `FileComponents`. The `FileTree` is used to receive the file's `FileComponent` and forward the event to it's State Machine. The State Machine is encapsulated in an instance variable of type `Action`.
 
-## State Machine: `Action` and `AbstractActionState`
+##State Machine
 The `Action` class forwards the event to it's `AbstractActionState currentState` instance variable to perform state-specific event handling. This includes updating hashes, attaching or detaching `FileComponents` from the `FileTree`, putting the `FileComponent` into the `fileComponentQueue` of the `FileEventManager`, and so on. Finally, the `currentState` is changed to a new state, defined by the event and the previous `currentState.
 
-## ActionExecutor
+##ActionExecutor
 The `ActionExecutor` checks periodically the `fileComponentQueue`, is outstanding operations are ready to be executed. Ready means in this context that the timestamp indicating the last file event has a minimal age.

@@ -13,6 +13,8 @@
       * [[Action|action]]
         * [[Current State and Next State|Current-State-and-Next-State]]
       * [[EstablishedState|establishedstate]]
+      * [[InitialState|initialstate]]
+      * [[RemoteCreateState|remotecreatestate]]
     * [[FileComponentQueue|filecomponentqueue]]
     * [[ActionExecutor|actionExecutor]]
   * [[Force synchronization|force-synchronization]]

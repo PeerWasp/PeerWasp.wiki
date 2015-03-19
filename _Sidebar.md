@@ -12,7 +12,7 @@
     * [[State Machine|state-machine]]
       * [[Action|action]]
         * [[Current State / Next State|Current-State-/-Next-State]]
-        * [[EventHandler overview|EventHandler-overview]]
+        * [[Event handlers|Event-handlers]]
     * [[FileComponentQueue|filecomponentqueue]]
     * [[ActionExecutor|actionExecutor]]
   * [[Force synchronization|force-synchronization]]

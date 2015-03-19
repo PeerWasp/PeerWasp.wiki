@@ -1,55 +1,25 @@
-##### connect to server:
+# Create package
+* Make sure that the last H2H version is specified in the `pom.xml` file. Set `x.x.x` to the current version: 
+```xml
+<properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <jdk.version>1.8</jdk.version>
+    <h2h.version>x.x.x</h2h.version>
+</properties>
 ```
-ssh -i ~/.ssh/path_to_private_key uzh_peerbox@hostname
-```
-
-##### server: install java
-```
-su
-yum install java-1.8.0-openjdk.x86_64
-exit
-```
-
-##### server: create folder for node
-```
-mkdir peerbox
-```
-
-##### local: install most recent PeerBox, H2H version in local maven repo
-```
-mvn install -DskipTests
-```
-
-##### local: package the boostrap node project
+* `cd` into the `bootstrap-node` folder.
+* Create a package. The jar package will be created in the `target/` folder. Furthermore, all dependencies are copied into the `lib/` folder next to the jar package. 
+Command:  
 ```
 mvn package -DskipTests
 ```
 
-##### local: upload the bootstrap.txt file
+# Run Node
+Run the following command (replace `y.y.y` with the current version): 
 ```
-scp bootstrapnodes.txt uzh_peerbox@hostname:~/peerbox/.
-```
-
-##### local: create archive and upload it 
-```
-cd target
-
-tar -zcvf bootstrap.tar.gz bootstrap-node-0.0.1-SNAPSHOT.jar lib/
-
-scp bootstrap.tar.gz  uzh_peerbox@hostname:~/peerbox/. 
+java -Djava.net.preferIPv4Stack=true -jar bootstrap-node-y.y.y.jar
 ```
 
-##### server: extract archive
-```
-tar zxfv bootstrap.tar.gz
-```
-
-##### server: run node 
--Djava.net.preferIPv4Stack=true ensures that we listen on the IPv4 IP and not on IPv6 interfaces (which would be the default)
-```
-java -Djava.net.preferIPv4Stack=true -jar bootstrap-node-0.0.1-SNAPSHOT.jar
-```
+`-Djava.net.preferIPv4Stack=true` ensures that the node listens on the IPv4 interface and not on IPv6 interfaces (which may be the default).
 
 
-#### TODO
-- update readme to final version

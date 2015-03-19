@@ -52,3 +52,13 @@ The following setting shows the API call for recovering a file. Once the request
     ```
 
 ## Extending API
+Extending the API is simple and works as follows:
+
+1. Create a new servlet, inherit from the `BaseServlet` and specify the message type that is expected.
+2. Implement the required methods (related to deserializing the message and handling the message). 
+3. Create a new handler and give the servlet a provider for that handler type. 
+4. Implement the handler (i.e. internal operations to perform if a request is received)
+5. In the `ApiServerModule`: configure the new servlet.
+    * bind the new servlet
+    * specify the URL that should be served with the new servlet.
+6. If the handler implements an associated interface, bind the interface to the implementation in the `AppModule`.

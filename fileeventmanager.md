@@ -14,14 +14,14 @@ The following section provides bullet points summarizing the handling of the var
   * [[public void onFileUpdate(final IFileUpdateEvent fileEvent)|fileeventmanager#public-void-onfileupdate-final-ifileupdateevent-fileevent]]
   * [[public void onFileMove(final IFileMoveEvent fileEvent)|fileeventmanager#public-void-onfilemove-final-ifilemoveevent-fileevent]]
   * [[public void onFileShare(final IFileShareEvent fileEvent)|fileeventmanager#public-void-onfileshare-final-ifileshareevent-fileevent]]
-  * [[public void onForceSync(ForceSyncMessage message)|fileeventmanager#public-void-onforcesync-forcesyncmessage-message]]
+  * [[public void onForceSync(ForceSyncMessage message) and|fileeventmanager#public-void-onforcesync-forcesyncmessage-message-and]]
   * [[public void onForceSyncComplete(ForceSyncCompleteMessage message)|fileeventmanager#public-void-onforcesynccomplete-forcesynccompletemessage-message]]
 
 ***
 
 ###Handlers
 
-**public void onLocalFileCreated(final Path path)**
+####public void onLocalFileCreated(final Path path)
 
 Occurs when a new file or folder appears on the hard-disk.
 
@@ -33,7 +33,7 @@ Occurs when a new file or folder appears on the hard-disk.
 
 ***
 
-##public void onLocalFileModified(final Path path)
+####public void onLocalFileModified(final Path path)
 
 Used to handle update events from the file system. 
 
@@ -46,7 +46,7 @@ Used to handle update events from the file system.
 
 ***
 
-**public void onLocalFileDeleted(final Path path)**
+####public void onLocalFileDeleted(final Path path)
 
 Occurs when a file is deleted from the hard-disk.
 
@@ -57,7 +57,7 @@ Occurs when a file is deleted from the hard-disk.
 
 ***
 
-**public void onLocalFileHardDeleted(final Path path)**
+####public void onLocalFileHardDeleted(final Path path)
 
 Occurs when the user decides to hard-delete a file using the context menus in the Windows Explorer or the view "Settings > Synchronization".
 
@@ -66,7 +66,7 @@ Occurs when the user decides to hard-delete a file using the context menus in th
 
 ***
 
-**public void onFileSoftDeleted(final Path path)**
+####public void onFileSoftDeleted(final Path path)
 
 Triggered by the user using the view "Settings > Synchronization" by unchecking checkboxes, and confirming with "Accept". This handler deletes the corresponding file or folder recursively.
 
@@ -76,7 +76,7 @@ Triggered by the user using the view "Settings > Synchronization" by unchecking 
 
 ***
 
-**public void onFileSynchronized(final Path path, boolean isFolder)**
+####public void onFileSynchronized(final Path path, boolean isFolder)
 Triggered by the user in the view "Settings > Synchronization" by re-checking unchecked checkboxes, and confirming with "Accept." 
 
 1. Get the `FileComponent` from the `FileTree`
@@ -85,7 +85,7 @@ Triggered by the user in the view "Settings > Synchronization" by re-checking un
 
 ***
 
-**public synchronized void onFileAdd(final IFileAddEvent fileEvent)**
+####public synchronized void onFileAdd(final IFileAddEvent fileEvent)
 
 1. Get the `FileComponent` from the `FileTree`
 2. Is the next existing ancestor of the  `FileComponent` synchronized? If yes:
@@ -95,7 +95,7 @@ Triggered by the user in the view "Settings > Synchronization" by re-checking un
 
 ***
 
-**public void onFileDelete(final IFileDeleteEvent fileEvent)**
+####public void onFileDelete(final IFileDeleteEvent fileEvent)
 Triggered by a hard-delete (complete remove) operation of a file on another device
 
 1. Get the `FileComponent` from the `FileTree`
@@ -104,7 +104,7 @@ Triggered by a hard-delete (complete remove) operation of a file on another devi
 
 ***
 
-**public void onFileUpdate(final IFileUpdateEvent fileEvent)**
+####public void onFileUpdate(final IFileUpdateEvent fileEvent)
 
 Triggered by a new version of an existing file in the network.
 
@@ -113,7 +113,7 @@ Triggered by a new version of an existing file in the network.
 
 ***
 
-**public void onFileMove(final IFileMoveEvent fileEvent)**
+####public void onFileMove(final IFileMoveEvent fileEvent)
 
 Triggered when a file has been moved on another machine.
 
@@ -123,7 +123,7 @@ Triggered when a file has been moved on another machine.
 
 ***
 
-**public void onFileShare(IFileShareEvent fileEvent)**
+####public void onFileShare(IFileShareEvent fileEvent)
 
 Triggered when another PeerWasp uses shares a folder with this user. Sharing in the first PeerWasp release is very simplistic, as the currently provided sharing mechanism in Hive2Hive does not allow a more sophisticated implementation. The user is only informed about the sharing and _NOT_ invited, thus the folder is automatically synchronized onto his machine. Hence, this handler only needs to inform the GUI about the new folder:
 
@@ -132,7 +132,7 @@ Triggered when another PeerWasp uses shares a folder with this user. Sharing in 
 
 ***
 
-**public void onForceSync(ForceSyncMessage message)** and
-**public void onForceSyncComplete(ForceSyncCompleteMessage message)**
+####public void onForceSync(ForceSyncMessage message) and
+####public void onForceSyncComplete(ForceSyncCompleteMessage message)
 
 These two handlers are called by the `ForceSyncHandler` and initialize (or conclude) the force synchronization phase. This is important as events occuring during that phase are not handled the same way in the `FileEventManager`.

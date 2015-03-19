@@ -1,4 +1,4 @@
-File event aggregation is a core concept in PeerWasp. The idea behind file event aggregation is to consider a sequence of timely close events on the same file as a single event and, therefore, trigger a single operation when the aggregation concludes.
+File event aggregation is a core concept in PeerWasp. The idea behind file event aggregation is to consider a sequence of timely close events as a single event and, therefore, trigger a single operation when the aggregation concludes.
 
 * [[Why we aggregate events|file-event-aggregation#why-we-aggregate-events]]
 
@@ -12,3 +12,18 @@ that form a single operation are not rare. The file system only supports the ver
 
 **Real-time user experience**
 is a design goal of PeerWasp to handle file events as fast as possible and prevent long delays between a user interation and the desired operation. That's the reason why we preferred to aggregate events over doing periodic recursive folder comparisons between the local file system and the network.
+
+#Implementation
+This section shows the different stages of the file event aggregation
+
+## Event sources
+The `FolderWatchService` reports file events from the file system. The `MessageBus` is used by Hive2Hive and GUI components to publish events.
+
+## `FileEventManager`
+The `FileEventManager` has a reference to the `FileTree` which represents the hierarchy of folders and files in the user's PeerWasp domain as `FileComponents`. The `FileTree` is used to receive the file's `FileComponent` and forward the event to it's State Machine. The State Machine is encapsulated in an instance variable of type `Action`.
+
+## State Machine: `Action` and `AbstractActionState`
+The `Action` class forwards the event to it's `AbstractActionState currentState` instance variable to perform state-specific event handling. This includes updating hashes, attaching or detaching `FileComponents` from the `FileTree`, putting the `FileComponent` into the `fileComponentQueue` of the `FileEventManager`, and so on. Finally, the `currentState` is changed to a new state, defined by the event and the previous `currentState.
+
+## ActionExecutor
+The `ActionExecutor` checks periodically the `fileComponentQueue`, is outstanding operations are ready to be executed. Ready means in this context that the timestamp indicating the last file event has a minimal age.

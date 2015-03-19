@@ -1,14 +1,18 @@
-##Methods
-**setFile() /getFile():** To set and get the `FileComponent` associated with this object. `Action` maintains the state for this `FileComponent`
+The `Action` is the context in the state pattern used to implement the State Machine. It contains a state which can be changed. Besides that, `Action` maintains information such as if there is currently a network operation running on this file, if the State Machine observed a change during the last execution, how any attempts to execute an operation have been used, when the last event occured, and son on.
 
-**getExecutionAttempts():** To maintain the number of attempts to execute the pending operation.
+##Useful methods
+`setFile() /getFile()`: To set and get the `FileComponent` associated with this object. `Action` maintains the state for this `FileComponent`
 
-**isExecuting():** Returns true if currently an operation is running.
+`getExecutionAttempts()`: To maintain the number of attempts to execute the pending operation.
 
-**onSucceeded():** To execute code after an operation was successful. The `isExecuting` flag is set to false, and the `currentState` is set to the `nextState`. Besides that, the execution attempts are set back to 0. 
+`isExecuting()`: Returns true if currently an operation is running.
 
-**onFailed():** Sets the `isExecuting` flag to false, but does not change the `currentState`.
+`onSucceeded()`: To execute code after an operation was successful. The `isExecuting` flag is set to false, and the `currentState` is set to the `nextState`. Besides that, the execution attempts are set back to 0. 
+
+`onFailed()`: Sets the `isExecuting` flag to false, but does not change the `currentState`.
 updateTimeAndQueue(): Updates the timestamp of this object and updates the `FileEventManager.fileComponentQueue` accordingly.
+
+`getChangedWhileExecuted()`: Indicates whether the file changed during the last execution because of another event.
 
 
 ##Maintain two states

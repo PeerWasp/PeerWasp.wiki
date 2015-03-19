@@ -21,7 +21,7 @@ Occurs when a new file or folder appears on the hard-disk.
 
 ***
 
-###public void onLocalFileModified
+##public void onLocalFileModified
 
 Used to handle update events from the file system. 
 

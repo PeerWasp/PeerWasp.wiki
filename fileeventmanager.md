@@ -7,7 +7,7 @@ The following section provides bullet points summarizing the handling of the var
   * [[public void onLocalFileModified(final Path path)|fileeventmanager#public-void-onlocalfilemodifiedfinal-path-path]]
   * [[public void onLocalFileDeleted(final Path path)|fileeventmanager#public-void-onlocalfiledeletedfinal-path-path]]
   * [[public void onLocalFileHardDeleted(final Path path)|fileeventmanager#public-void-onlocalfileharddeletedfinal-path-path]]
-  * [[public void onLocalFileSoftDeleted(final Path path)|fileeventmanager#public-void-onlocalfilesoftdeletedfinal-path-path]]
+  * [[public void onLocalFileSoftDeleted(final Path path)|fileeventmanager#public-void-onfilesoftdeletedfinal-path-path]]
   * [[public void onFileSynchronized(final Path path, boolean isFolder)|fileeventmanager#public-void-onlocalfilesynchronizedfinal-path-path-boolean-isfolder]]
   * [[public synchronized void onFileAdd(final IFileAddEvent fileEvent)|fileeventmanager#public-synchronized-void-onfileadd-final-ifileaddevent-fileevent]]
   * [[public void onFileDelete(final IFileDeleteEvent fileEvent)|fileeventmanager#public-void-onfiledelete-final-ifiledeleteevent-fileevent]]

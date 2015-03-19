@@ -18,7 +18,7 @@ updateTimeAndQueue(): Updates the timestamp of this object and updates the `File
 
 
 ##Maintain two states
-`Action` maintains two states concurrently, namely the `AbstractActionState currentState` and the `AbstractActionState nextState`. Once the file event eggregation is finished and the execution is started (see [[ActionExecutor|actionexecutor]]), the `currentState` cannot be changed until the execution concludes. For the reasoning behind, click [[here|current-state-and-next-state]].
+`Action` maintains two states concurrently, namely the `AbstractActionState currentState` and the `AbstractActionState nextState`. Once the file event eggregation is finished and the execution is started (see [[ActionExecutor|actionexecutor]]), the `currentState` cannot be changed until the execution concludes. For the reasoning behind, click [[here|current-state-/-next-state]].
 
 ## Event Handling in `Action`
 `Action` has a handler for each file event handled using the State Machine. In general, `Action` handles the events in the following manner.

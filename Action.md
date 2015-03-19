@@ -1,3 +1,18 @@
+##Methods
+**setFile() /getFile():** To set and get the `FileComponent` associated with this object. `Action` maintains the state for this `FileComponent`
+
+**getExecutionAttempts():** To maintain the number of attempts to execute the pending operation.
+
+**isExecuting():** Returns true if currently an operation is running.
+
+**onSucceeded():** To execute code after an operation was successful. The `isExecuting` flag is set to false, and the `currentState` is set to the `nextState`. Besides that, the execution attempts are set back to 0. 
+
+**onFailed():** Sets the `isExecuting` flag to false, but does not change the `currentState`.
+updateTimeAndQueue(): Updates the timestamp of this object and updates the `FileEventManager.fileComponentQueue` accordingly.
+
+**setCurrentState(), getCurrentState(), setNextState(), getNextState():** To maintain the `currentState` and `nextState`
+
+
 ##Maintain two states
 `Action` maintains two states concurrently, namely the `AbstractActionState currentState` and the `AbstractActionState nextState`. Once the file event eggregation is finished and the execution is started, the `currentState` cannot be changed until the execution concludes. For the reasoning behind, click [[here|current-state-and-next-state]].
 

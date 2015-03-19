@@ -12,13 +12,14 @@
     * [[State Machine|state-machine]]
       * [[Action|action]]
         * [[Current State and Next State|Current-State-and-Next-State]]
-      * [[EstablishedState|establishedstate]]
-      * [[InitialState|initialstate]]
-      * [[RemoteCreateState|remotecreatestate]]
-      * [[RemoteUpdateState|remoteupdatestate]]
     * [[FileComponentQueue|filecomponentqueue]]
     * [[ActionExecutor|actionExecutor]]
   * [[Force synchronization|force-synchronization]]
+
+  * [[EstablishedState|establishedstate]]
+  * [[InitialState|initialstate]]
+  * [[RemoteCreateState|remotecreatestate]]
+  * [[RemoteUpdateState|remoteupdatestate]]
 
 * [[FAQ|faq]]
 

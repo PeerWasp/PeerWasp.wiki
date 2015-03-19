@@ -14,23 +14,20 @@ Note: build script is taylored to Windows x64
 ## Build Windows installer
 Creating the installer works as follows. In general, the ant build script is responsible for the coordination of all subtasks. First, the Java code is compiled and a jar package is created (using *maven*). Furthermore, all Java dependencies are copied into an external folder (```lib/```).
 Second, the shell extension is compiled (using the *Visual C++ Compiler*) and packaged in a DLL. Two versions are created: x86 and x64 DLL. The DLLs and their dependencies are copied as well.
-Next, an exe launcher for the Java application respectively the jar is created (using *launch4j*). The launcher is responsible for launching the Java VM with the correct parameter. 
-Finally, everything is wrapped in an installer (using *Inno Setup*).
+Next, an exe launcher for the Java application respectively the jar is created (using *launch4j*). The launcher is responsible for launching the Java VM with the correct parameters. 
+Finally, everything is wrapped in an installer (using *Inno Setup*) that can be distributed.
 
-### Steps
-#### Property files and preparations
+### Create Installer - Step by Step
+#### Preparations and Configuration (property files) 
 - Open ```App.properties``` and set the property ```app.version``` to the current version (same as in the ```pom.xml``` file). It should have the form ```x.x.x``` (integers only).
-- Paths to helper applications (e.g. Visual Studio) are specified in *.properties files. It is probably not required to adapt these files if default locations are used (such as C:\Program Files\\...)
-- Make sure that the ```JAVA_HOME``` variable is set and points to the JDK (e.g. ```C:\Program Files\Java\jdk1.8.0\```). Maven will use the JDK specified by the ```JAVA_HOME``` variable to package the application.
-- If it is the first time you build the installer, an additional step is required because Visual Studio respectively [NuGet](https://www.nuget.org/) must download some dependencies first. Thus, open the Visual Studio solution ```.\WindowsShellExtensions\ContextMenu.sln``` and wait until nuget finishes downloading the required dependencies. Afterwards, build the project and make sure that building succeeds.
+- Paths to additional applications (e.g. Visual Studio and Inno Setup) are specified in *.properties files. Usually, it is not required to adapt these files if default locations are used (such as C:\Program Files\\...). Otherwise, the paths should be set accordingly.
+- Make sure that the ```JAVA_HOME``` variable is set. It should point to the JDK (e.g. ```C:\Program Files\Java\jdk1.8.0\```). Maven will use the JDK specified by the ```JAVA_HOME``` variable to compile the Java code and package the application.
+- If it is the first time the installer is built, an additional step is required because Visual Studio respectively [NuGet](https://www.nuget.org/) must download additional dependencies for the shell extension first. Thus, open the Visual Studio solution ```.\WindowsShellExtensions\ContextMenu.sln``` and wait until nuget finishes downloading the required dependencies. Afterwards, build the project and make sure that building succeeds. Once done, compiling is done by the ant build script for future builds.
  
 #### Building and Packaging
 - ```cd``` into the ```build``` folder.
 - run ```ant win_package``` in order to package the application and create an installer.
 - Note: the installer works with Windows x64 and x86 and contains all files required to run on either platform. Hence, packaging must be done on a Windows x64 machine due to 64-bit compilation.
-
-
-
 
 ## Development
 ### Snapshots

@@ -31,10 +31,10 @@ Finally, everything is wrapped in an installer (using *Inno Setup*) that can be 
 
 ## Development
 ### Snapshots
-To build an installer using the current ```x.x.x-SNAPSHOT``` version, temporarily set the property ```app.jarname``` in ```App.properties``` to the packaged jar.
+To build an installer using the current ```x.x.x-SNAPSHOT``` version, temporarily set the property ```app.jarname``` in ```App.properties``` to the name of the jar file.
 
 ### H2H Packaging
-If snapshot versions are required (e.g. during development or testing), the H2H processframework and core must be installed in the local maven repository. This is only required during development. 
+If snapshot versions of dependencies are required (e.g. during development or testing), the H2H processframework and core must be installed in the local maven repository. This is only required during development. 
 
 H2H processframework:
 ```
@@ -48,5 +48,10 @@ cd into Hive2Hive folder
 mvn install -DskipTests -Dmaven.javadoc.skip=true
 ```
 
-## Open Issues and TODOs: 
-...
+Create installer:
+```
+cd into build folder
+ant win_package
+```
+
+

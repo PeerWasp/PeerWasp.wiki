@@ -27,10 +27,14 @@ At the end of the initialization it must be clear whether the context menu shoul
 Furthermore, the current marked objects can be used to enable and disable menu items later depending on whether a file or folder is selected and whether a single or multiple objects are selected.
 
 ### IContextMenu
+The `IContextMenu` interface specifies how the extension can add the custom menu to the context menu and how commands are invoked.
 
 #### QueryContextMenu
+The shell calls the `QueryContextMenu` method which allows adding the custom menu. Depending on the selected objects, some menu items are disabled (e.g. it is not possible to share a file or multiple folders at the same time).
 
 #### InvokeCommand
+If the user selects an operation of the menu, the shell calls `InvokeCommand`. The extension then creates a request depending on the selected files and the operation to execute.
+The request is issued to the server, which completes the task of the extension.
 
 ##### Communication (HTTP Requests)
 The [Casablanca C++ REST SDK](https://casablanca.codeplex.com/) is used to create HTTP POST requests with JSON payload. 
@@ -41,8 +45,6 @@ The port of the server is read from the Windows registry dynamically.
 The server is described in detail on the following wiki page: [API Server](https://github.com/Hive2Hive/PeerBox/wiki/API-Server).
 
 
-ShellExtension
-==============
 
 # Context Menu Shell Extension for PeerWasp
 

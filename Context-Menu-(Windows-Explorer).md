@@ -1,15 +1,31 @@
 # Shell Extension
-![Context Menu Extension](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/context_menu.png)
+The shell extension allows interacting with the application from the Windows Explorer. Files can be marked and operations can be executed using the context menu.
+Currently, the following operations are possible: (1) recovering previous versions of a file, (2) deleting files permanently (hard delete) and (3) sharing a folder with other users.
+
+This page describes how the shell extension concept works and describes the implementation of the context menu.
 
 ## Architecture
+The following figure shows the architecture of the shell extension. The extension is written in C++ and is embedded in the shell of Windows. It communicates with the server over HTTP POST requests with JSON payload.
+
+The extension is initialized when the user opens the context menu. Thus, the menu is created on demand, which allows enabling and disabling menu items depending on the context. During the initialization, the extension determines the number of files that are marked and the paths to each file or folder.
+At the end of the initialization, it must be clear whether the context menu should be shown or not. This depends on the selected files by the user as the context menu is only shown in the root path because it is not possible to perform operations on files outside this folder.
+Furthermore, the current marked objects can be used to enable and disable menu items later depending on whether a file or folder is selected and whether a single or multiple objects are selected.
+
+ 
+
+
+![Context Menu Extension](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/context_menu.png)
 
 ## Implementation
-[IShellExtInit](https://msdn.microsoft.com/en-us/library/windows/desktop/bb775096(v=vs.85).aspx)
-[IContextMenu](https://msdn.microsoft.com/en-us/library/windows/desktop/bb776095(v=vs.85).aspx)
-[Casablanca C++ REST SDK](https://casablanca.codeplex.com/)
+Two interfaces are crucial and have to be implemented for a context menu shell extension. 
+- [IShellExtInit](https://msdn.microsoft.com/en-us/library/windows/desktop/bb775096(v=vs.85).aspx)
+- [IContextMenu](https://msdn.microsoft.com/en-us/library/windows/desktop/bb776095(v=vs.85).aspx)
+
+### Communication (HTTP Requests)
+The [Casablanca C++ REST SDK](https://casablanca.codeplex.com/) is used to create HTTP POST requests with JSON payload. 
 
 # Server
-The server is described in detail in the following wiki page: [API Server](https://github.com/Hive2Hive/PeerBox/wiki/API-Server).
+The server is described in detail on the following wiki page: [API Server](https://github.com/Hive2Hive/PeerBox/wiki/API-Server).
 
 
 

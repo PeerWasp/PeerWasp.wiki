@@ -29,8 +29,12 @@ For instance, the `ShareFolderServlet` delegates the request to a `ShareFolderHa
 In contrast to the servlets, the handler instances are aware of the internal components such as the file manager. 
 
 ### Handlers
+Handlers decouple the server logic and the core logic. Thus, they sit between the servlets and the core components of the application.
+For each API call, there should exist a corresponding handler.  
+The handler implementation is in control of completing the request and forwarding the request to other components or loading GUIs.
 
-### Clients 
+For instance, the `ShareFolderHandler` processes a request to share a folder with another user. The handler receives the folder to share and checks that the folder exists. If it does, the handler loads and initializes a GUI where the user can specify the username of the other user.
+The actual sharing of the folder is not done in the `ShareFolderHandler`, but in the `ShareFolderController` of the GUI which uses the `FileManager`.
 
 ### Configuration
 

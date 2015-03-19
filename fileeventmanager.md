@@ -3,7 +3,19 @@ The `FileEventManager` is the connection between event sources like the `FolderW
 The following section provides bullet points summarizing the handling of the various events from the `FileEventManager`'s perspective.
 
 * [[Handlers|fileeventmanager#handlers]]
-  * [[public void onLocalFileModified|fileeventmanager#public-void-onlocalfilemodified(final-path-path)]]
+  * [[public void onLocalFileCreated(final Path path)|fileeventmanager#public-void-onlocalfilecreatedfinal-path-path]]
+  * [[public void onLocalFileModified(final Path path)|fileeventmanager#public-void-onlocalfilemodifiedfinal-path-path]]
+  * [[public void onLocalFileDeleted(final Path path)|fileeventmanager#public-void-onlocalfiledeletedfinal-path-path]]
+  * [[public void onLocalFileHardDeleted(final Path path)|fileeventmanager#public-void-onlocalfileharddeletedfinal-path-path]]
+  * [[public void onLocalFileSoftDeleted(final Path path)|fileeventmanager#public-void-onlocalfilesoftdeletedfinal-path-path]]
+  * [[public void onFileSynchronized(final Path path, boolean isFolder)|fileeventmanager#public-void-onlocalfilesynchronizedfinal-path-path-boolean-isfolder]]
+  * [[public synchronized void onFileAdd(final IFileAddEvent fileEvent)|fileeventmanager#public-synchronized-void-onfileadd-final-ifileaddevent-fileevent]]
+  * [[public void onFileDelete(final IFileDeleteEvent fileEvent)|fileeventmanager#public-void-onfiledelete-final-ifiledeleteevent-fileevent]]
+  * [[public void onFileUpdate(final IFileUpdateEvent fileEvent)|fileeventmanager#public-void-onfileupdate-final-ifileupdateevent-fileevent]]
+  * [[public void onFileMove(final IFileMoveEvent fileEvent)|fileeventmanager#public-void-onfilemove-final-ifilemoveevent-fileevent]]
+  * [[public void onFileShare(final IFileShareEvent fileEvent)|fileeventmanager#public-void-onfileshare-final-ifileshareevent-fileevent]]
+  * [[public void onForceSync(ForceSyncMessage message)|fileeventmanager#public-void-onforcesync-forcesyncmessage-message]]
+  * [[public void onForceSyncComplete(ForceSyncCompleteMessage message)|fileeventmanager#public-void-onforcesynccomplete-forcesynccompletemessage-message]]
 
 ***
 
@@ -45,7 +57,7 @@ Occurs when a file is deleted from the hard-disk.
 
 ***
 
-**public void onLocalFileHardDelete(final Path path)**
+**public void onLocalFileHardDeleted(final Path path)**
 
 Occurs when the user decides to hard-delete a file using the context menus in the Windows Explorer or the view "Settings > Synchronization".
 

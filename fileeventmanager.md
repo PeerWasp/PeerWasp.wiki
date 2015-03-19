@@ -9,13 +9,13 @@ The following section provides bullet points summarizing the handling of the var
   * [[public void onLocalFileHardDeleted(final Path path)|fileeventmanager#public-void-onlocalfileharddeletedfinal-path-path]]
   * [[public void onLocalFileSoftDeleted(final Path path)|fileeventmanager#public-void-onfilesoftdeletedfinal-path-path]]
   * [[public void onFileSynchronized(final Path path, boolean isFolder)|fileeventmanager#public-void-onfilesynchronizedfinal-path-path-boolean-isfolder]]
-  * [[public synchronized void onFileAdd(final IFileAddEvent fileEvent)|fileeventmanager#public-synchronized-void-onfileadd-final-ifileaddevent-fileevent]]
-  * [[public void onFileDelete(final IFileDeleteEvent fileEvent)|fileeventmanager#public-void-onfiledelete-final-ifiledeleteevent-fileevent]]
-  * [[public void onFileUpdate(final IFileUpdateEvent fileEvent)|fileeventmanager#public-void-onfileupdate-final-ifileupdateevent-fileevent]]
-  * [[public void onFileMove(final IFileMoveEvent fileEvent)|fileeventmanager#public-void-onfilemove-final-ifilemoveevent-fileevent]]
-  * [[public void onFileShare(final IFileShareEvent fileEvent)|fileeventmanager#public-void-onfileshare-final-ifileshareevent-fileevent]]
-  * [[public void onForceSync(ForceSyncMessage message) and|fileeventmanager#public-void-onforcesync-forcesyncmessage-message-and]]
-  * [[public void onForceSyncComplete(ForceSyncCompleteMessage message)|fileeventmanager#public-void-onforcesynccomplete-forcesynccompletemessage-message]]
+  * [[public synchronized void onFileAdd(final IFileAddEvent fileEvent)|fileeventmanager#public-synchronized-void-onfileaddfinal-ifileaddevent-fileevent]]
+  * [[public void onFileDelete(final IFileDeleteEvent fileEvent)|fileeventmanager#public-void-onfiledeletefinal-ifiledeleteevent-fileevent]]
+  * [[public void onFileUpdate(final IFileUpdateEvent fileEvent)|fileeventmanager#public-void-onfileupdatefinal-ifileupdateevent-fileevent]]
+  * [[public void onFileMove(final IFileMoveEvent fileEvent)|fileeventmanager#public-void-onfilemovefinal-ifilemoveevent-fileevent]]
+  * [[public void onFileShare(final IFileShareEvent fileEvent)|fileeventmanager#public-void-onfilesharefinal-ifileshareevent-fileevent]]
+  * [[public void onForceSync(ForceSyncMessage message) and|fileeventmanager#public-void-onforcesyncforcesyncmessage-message-and]]
+  * [[public void onForceSyncComplete(ForceSyncCompleteMessage message)|fileeventmanager#public-void-onforcesynccompleteforcesynccompletemessage-message]]
 
 ***
 

@@ -3,7 +3,8 @@ The `FileEventManager` is the connection between event sources like the `FolderW
 The following section provides bullet points summarizing the handling of the various events from the `FileEventManager`'s perspective.
 
 * [[Handlers|fileeventmanager#handlers]]
-  * [[public void onLocalFileModified|fileeventmanager#public-void-onlocalfilemodified]]
+  * [[public void onLocalFileModified|fileeventmanager#public-void-onlocalfilemodified(final-path-path)]]
+
 ***
 
 ###Handlers
@@ -20,7 +21,7 @@ Occurs when a new file or folder appears on the hard-disk.
 
 ***
 
-##public void onLocalFileModified
+##public void onLocalFileModified(final Path path)
 
 Used to handle update events from the file system. 
 

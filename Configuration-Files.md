@@ -5,7 +5,7 @@ There exist several configuration files that persist settings of the application
 The files are stored in a folder called `appdir`. It points to a folder in the user's home directory by default: `.../userhome/.PeerWasp/` (hidden folder).
 
 ### Change location with command line parameter 
-There exists a command line parameter to change the location: `--appdir=location`. 
+There exists a command line parameter that allows changing the location of the `appdir`: `--appdir=location`. 
 It can be used during development in order to run multiple instances at the same time and separating their files. 
 Hence, it should not be set by end-users.
 

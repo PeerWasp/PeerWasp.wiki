@@ -1,9 +1,13 @@
 The `EstablishedState` is the default state used for a file with no intended future network operations. Thus, there is no final execution to do and the state is mostly used as a transition target after successfully concluding network operations.
 
 ## Overridden event handlers
-### Remote create
-Generally, this case should not occur as a file can only be in the `EstablishedState` if it is synchronized with the network. A remote create event in this case means that this very file has been created on another machine, which is a contradiction. However, in case this combination occurs due to an error, it is handled with a transition into the `RemoteUpdateState` to download the newest version of the file.
+
+This state does not override any event handlers, but two state transitions:
+
+* `changeStateOnRemoteCreate`: Since the `EstablishedState` suggests that the remotely created file already exists, this is probably an error. Therefore, go to `RemoteUpdateState` to download the announced file as a new version for the locally existing.
+
+* `changeStateOnLocalCreate`: This transition is meaningless, as a file cannot be in the `EstablishedState` if it was really created just now - stay in `EstablishedState`.
 
 ## Operation to execute
-Since the `EstablishedState` is per definition the state in which no unhandled events are pending, there is no network operation to perform.
+Since the `EstablishedState` is per definition the state in which no unhandled events are pending, there is no network operation to execute.
 

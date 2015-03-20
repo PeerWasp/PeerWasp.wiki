@@ -85,8 +85,7 @@ Senders simply create messages and publish them.
 MessageBus messageBus;
 
 // create new message and set parameters as desired
-MyMessage message = new MyMessage("Hello World");
-...  
+MyMessage message = new MyMessage("Hello World"); 
 // publish message, blocks until all subscribers received and handled message
 messageBus.publish(message);
 

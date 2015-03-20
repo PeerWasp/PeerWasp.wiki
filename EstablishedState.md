@@ -1,4 +1,4 @@
-The `EstablishedState` is the default state if a file if no unhandled events are pending. Thus, there is no final operation to do.
+The `EstablishedState` is the default state used for a file with no intended future network operations. Thus, there is no final execution to do and the state is mostly used as a transition target after successfully concluding network operations.
 
 ## Overridden event handlers
 ### Remote create

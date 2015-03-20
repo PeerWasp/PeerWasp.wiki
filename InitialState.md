@@ -3,14 +3,23 @@ The `InitialState` is usednfor two categories of files. The first category is fi
 ###Overridden event handlers
 
 **`handleLocalCreate()`**
+The local create handling in this state is quite complex and is used whenever a file is created in the local file system. This handler has to distinguish the following cases:
+
+* ** The file new to the user's PeerWasp domain** as it was created just now and does not exist in the network yet. Upload it now.
+* ** The file was moved from another locaction** and is actually known to the system, but only at its old location. Move the file in the network.
+* ** The file is a recreation of a soft-deleted file. This happens when 
+
+TODO.
 
 **`handleLocalDelete()`**
+This event has no effect at all, so stay in `InitialState`-
 
 **`handleRemoteCreate()`**
-Remote create events are generally only meaningful in this state, as all the other state imply previous knowledge about the discussed file's existence. The event handling is pretty simple:
+Remote create events are generally only meaningful in this state, as all the other states imply previous knowledge about the discussed file's existence. The event handling is pretty simple:
 
-1. FileTree.putFile(_this file_)
-2. updateTimeAndQueue();
+1. Put the file to the `FileTree`
+2. Perform the task [[updateTimeAndQueue|TODO]].
+3. Change to `RemoteCreateState`.
 
 ###Operation to execute
 

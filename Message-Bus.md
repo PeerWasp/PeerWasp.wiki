@@ -62,11 +62,13 @@ public class MyListener {
 
 ### Listener subscriptions
 ```java
+// message bus instance (note: singleton)
 MessageBus messageBus;
 
 // register a listener
 MyListener receiver = new MyListener();
 messageBus.subscribe(receiver);
+// receiver will now receive publishes messages if they have the type MyMessage. 
 ```
 ### Message publication and delivery
 In order to publish messages, a reference to the message bus is required. 
@@ -76,8 +78,11 @@ In order to publish messages, a reference to the message bus is required.
 MessageBus messageBus;
 
 // create new message and set parameters as desired
-MyMessage message = new MyMessage();
+MyMessage message = new MyMessage("Hello World");
 ...  
 // publish message, blocks until all subscribers received and handled message
 messageBus.publish(message);
+
+// the listener instance that was subscribed earlier will
+// receive the message and print "Hello World" accordingly. 
 ```

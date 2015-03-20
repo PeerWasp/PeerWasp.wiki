@@ -16,11 +16,15 @@
     * [[FileComponentQueue|filecomponentqueue]]
     * [[ActionExecutor|actionExecutor]]
   * [[Force synchronization|force-synchronization]]
-
-  * [[EstablishedState|establishedstate]]
-  * [[InitialState|initialstate]]
-  * [[RemoteCreateState|remotecreatestate]]
-  * [[RemoteUpdateState|remoteupdatestate]]
+  * [[Documentation of all states|documentation-of-all-states]]
+    * [[EstablishedState|establishedstate]]
+    * [[InitialState|initialstate]]
+    * [[RemoteCreateState|remotecreatestate]]
+    * [[RemoteUpdateState|remoteupdatestate]]
+    * [[LocalCreateState|localcreatestate]]
+    * [[LocalHardDeleteState|localharddeletestate]]
+    * [[LocalUpdateState|localharddeletestate]]
+    * [[LocalMoveState|localmovestate]]
 
 * [[FAQ|faq]]
 

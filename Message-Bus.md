@@ -37,6 +37,10 @@ Usually, there exist specific listener interfaces that group and define required
 The message bus is configured in the `MessageBus` class, which directly extends from the MBassador event bus. It should not be required to change the configuration. 
 
 ### Handler and Message
+The following example shows the relationship between messages and receivers.
+The `MyMessage` message class implements the `IMessage` interface and the receiver has a corresponding method,
+which has a `MyMessage` parameter and the `@Handler` annotation. 
+   
 ```java
 // the message class
 public class MyMessage implements IMessage {
@@ -61,6 +65,8 @@ public class MyListener {
 ```
 
 ### Listener subscriptions
+Each listener has to be registered in order to receive messages. 
+
 ```java
 // message bus instance (note: singleton)
 MessageBus messageBus;
@@ -72,6 +78,7 @@ messageBus.subscribe(receiver);
 ```
 ### Message publication and delivery
 In order to publish messages, a reference to the message bus is required. 
+Senders simply create messages and publish them. 
 
 ```java
 // message bus instance (note: singleton)

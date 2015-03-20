@@ -92,3 +92,10 @@ messageBus.publish(message);
 // the listener instance that was subscribed earlier will
 // receive the message and print "Hello World" accordingly. 
 ```
+
+### Automatic Listener Subscription
+If instances are created via dependency injection by Guice, it is not required to register the objects and call `subscribe`.
+The `AppModule` has a custom rule in place that registers every instance that is created by Guice automatically. This simplifies the message bus management as every instance directly is able to receive messages. 
+
+Note: this only holds for instances created by Guice. Manually created instances using the `new` keyword must be registered manually.
+However, most major components are handled by Guice. 

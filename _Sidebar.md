@@ -17,14 +17,15 @@
     * [[ActionExecutor|actionExecutor]]
   * [[Force synchronization|force-synchronization]]
   * [[AbstractActionState|abstractactionstate]]
-    * [[EstablishedState|establishedstate]]
     * [[InitialState|initialstate]]
-    * [[RemoteCreateState|remotecreatestate]]
-    * [[RemoteUpdateState|remoteupdatestate]]
+    * [[EstablishedState|establishedstate]]
     * [[LocalCreateState|localcreatestate]]
     * [[LocalHardDeleteState|localharddeletestate]]
-    * [[LocalUpdateState|localharddeletestate]]
+    * [[LocalUpdateState|localupdatestate]]
     * [[LocalMoveState|localmovestate]]
+    * [[RemoteCreateState|remotecreatestate]]
+    * [[RemoteUpdateState|remoteupdatestate]]
+
 
 * [[FAQ|faq]]
 

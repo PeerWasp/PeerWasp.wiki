@@ -40,15 +40,19 @@ The message bus is configured in the `MessageBus` class, which directly extends 
 ```java
 // the message class
 public class MyMessage implements IMessage {
-   private String information;
-   public MyMessage(String information) { this.information = information; }
-   String getInformation() { return information; }
+    private String information;
+    public MyMessage(String information) { 
+        this.information = information; 
+    }
+    public String getInformation() { 
+        return information; 
+    }
 }
 
-// the receiver class interested in MyMessage messages
+// the receiver class is interested in MyMessage messages
 public class MyListener {
-    // MyListener wants to receive MyMessage messages. 
-    // define handler method
+    // MyListener wants to receive MyMessage messages and hence, must 
+    // implement a corresponding handler method with signature and annotation
     @Handler
     public void onMyMessageReceived(MyMessage message) {
         System.out.println(message.getInformation());

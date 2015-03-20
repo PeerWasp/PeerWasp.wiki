@@ -1,1 +1,1 @@
-todo
+![GUI Overview](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/gui.png)

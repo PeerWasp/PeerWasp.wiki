@@ -28,7 +28,18 @@ The config is available from the beginning when the application starts.
     specifies whether tray balloon messages are enabled or not.
  
 ## Bootstrapping Nodes
+The `BootstrappingNodes` configuration contains a list of addresses of other nodes.
+The list is displayed in the GUI and allows the user to select a node to connect to.
+Furthermore, the last node to which a successful connection was established during the join procedure is stored in order to select it the next time. 
 
 ## User Config
+The `UserConfig` contains user specific properties. Each user that is logged in has its own configuration file.
 
+### Relevant Properties
+- Username
 
+    specifies the username of the user (H2H userId)
+
+- RootPath
+
+    specifies the path to the root folder of this user.

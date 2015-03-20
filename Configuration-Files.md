@@ -1,5 +1,5 @@
 # Configuration Files
-There exist several configuration files that persist settings for the application. 
+There exist several configuration files that persist settings of the application. 
 
 ## Where are the files stored?
 The files are stored in a folder called `appdir`. It points to a folder in the user's home directory by default: `.../userhome/.PeerWasp/` (hidden folder).

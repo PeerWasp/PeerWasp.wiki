@@ -14,13 +14,20 @@ Hence, it should not be set by end-users.
 java -jar peerwasp.jar --appdir=/home/MyUser/PeerWasp_AppDir
 ```
 
-
 ## App Config
-The `AppConfig` stores settings that are valid application-wide. Hence, properties in the app config should not be tied to a specific user or a user session.
-The config is available from the beginning when the application starts. 
+The `AppConfig` stores settings that are valid application-wide. Hence, properties in the app config should not be tied to a specific user or user session.
+The config is available from the beginning when the application starts.
 
+### Relevant Properties: 
+- ApiServerPort
+
+    specifies the port on which the HTTP server is listening. Note that it is not possible to force a specific port. The port is selected automatically during the initialization of the application.
+
+- isTrayNotificationEnabled
+
+    specifies whether tray balloon messages are enabled or not.
+ 
 ## Bootstrapping Nodes
-
 
 ## User Config
 

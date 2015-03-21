@@ -5,7 +5,8 @@
 * [[How To Use|how-to-use]]
 
 * [[How It Works|how-it-works]]
-  * [[FileTree|filetree]]
+  * [[Files and folders|files-and-folders]]
+    * [[FileTree|filetree]]
   * [[File event aggregation|file-event-aggregation]]
     * [[List of file events|list-of-file-events]]
     * [[FileEventManager|fileeventmanager]]

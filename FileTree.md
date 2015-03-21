@@ -1,4 +1,8 @@
-The `FileTree` class is used to represent all files in the user's PeerWasp domain and is the union of all local files and files in the network that are currently not synchronized to the local machine.
+The file tree represents all files in the user's PeerWasp domain and is implemented in the `FileTree` class. The file tree forms the union of all local files and files in the network that are currently not synchronized to the local machine.
+
+The root of the file tree is defined by the path of the user's PeerWasp folder. The relation between a folder and its content is implemented using the Composite Pattern as shown [[here|TODO]]
+
+The file tree is not only used to keep the representation of the user's file up-to-date. The `FileTree` class does also provide `SetMultimap`s needed to detect and perform move operations. Move operations, as well as the `SetMultimap`s are described [[here|TODO]].
 
 ##Implementation
 

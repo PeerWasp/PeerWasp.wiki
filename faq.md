@@ -12,5 +12,5 @@ PeerWasp is a synchronization and file sharing solution based on peer-to-peer te
 PeerWasp was started as a graduate students project at the [Communication Systems Group](http://www.csg.uzh.ch/) at the [University of Zurich](www.uzh.ch).
 
 ### Is PeerWasp a standalone project?
- No. PeerWasp is built upon a previous project called [Hive2Hive](www.hive2hive.com), which also was a graduate students project at [CSG](http://www.csg.uzh.ch/). Hive2Hive is an open-source library for distributed file sharing and synchronization and provides the API for our PeerWasp features. Thus, you can say that PeerWasp is the first GUI for Hive2Hive. 
+ No. PeerWasp is built upon a previous project called [Hive2Hive](http://www.hive2hive.com), which also was a graduate students project at [CSG](http://www.csg.uzh.ch/). Hive2Hive is an open-source library for distributed file sharing and synchronization and provides the API for our PeerWasp features. Thus, you can say that PeerWasp is the first GUI for Hive2Hive. 
 Hive2Hive, on their end, use [TomP2P](http://tomp2p.net/) which is an advanced Distributed Hash Table framework and provides basic Peer-to-Peer functionality.

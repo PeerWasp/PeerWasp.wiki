@@ -24,7 +24,7 @@ The views are written using [FXML]() **TODO: set link**. Each FXML view has an a
 
 ### Activity Log
 The activity log contains information about events such as file operations that succeeded or failed.
-The internals are described in details on the following wiki page: [Activity log]() **TODO: set link**
+* The internals are described in details on the following wiki page: [Activity log]() **TODO: set link**
 
 ### Shell Extension 
 The context menu shell extension consists of two parts: a server part in the Java application and a shell extension written in C++, which integrates with the Windows Explorer. 

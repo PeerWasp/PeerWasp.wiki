@@ -28,5 +28,5 @@ The internals are described in details on the following wiki page: [Activity log
 
 ### Shell Extension 
 The context menu shell extension consists of two parts: a server part in the Java application and a shell extension written in C++, which integrates with the Windows Explorer. 
- The server is described on the following wiki page: [Server]() **TODO: set link**
- The context menu shell extension is described on the following wiki page: [Shell Extension]() **TODO: set link**
+* The server is described on the following wiki page: [Server]() **TODO: set link**
+* The context menu shell extension is described on the following wiki page: [Shell Extension]() **TODO: set link**

@@ -25,7 +25,9 @@ File event aggregation is done in a very intuitive manner. The `long PeerWaspCon
 These outstanding file operations are maintained using an `FileComponentQueue`, which orders the corresponding `FileComponents` by their timestamp (or "age" for that matter). It always considers the first (or oldest) element in the queue to determine if a new operation is ready to be executed. Otherwise, it just waits until the missing time for the oldest element to get ready expires and checks again if it is allowed to start an execution.
 
 #Implementation
-This section shows the different stages of the file event aggregation
+This section shows the different stages of the file event aggregation.
+
+![event aggregation](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/event_aggregation.png)
 
 ##Event sources
 The `FolderWatchService` reports file events from the file system. The `MessageBus` is used by Hive2Hive and GUI components to publish events.

@@ -1,5 +1,5 @@
 ## Getting Started
-Option 1 is the best way to install and test PeerWasp.
+Option 1 is the best way to install and test PeerWasp.  
 Option 2 is recommended, if you are interested in contributing to the project.
 
 ### Option 1: Download Installer

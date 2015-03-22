@@ -4,6 +4,10 @@ The root of the file tree is defined by the path of the user's PeerWasp folder. 
 
 The file tree is not only used to keep the representation of the user's file up-to-date. The `FileTree` class does also provide `SetMultimap`s needed to detect and perform move operations. Move operations, as well as the `SetMultimap`s are described [[here|TODO]].
 
+## Why a tree an not a simple file list
+
+* Hierarchical relations (move / hierarchical hashes)
+
 ##Implementation
 
 `FolderComposite rootOfFileTree`

@@ -13,10 +13,17 @@ SetMultimap<String, FileComponent> deletedByContentHash
 SetMultimap<String, FileComponent> createdByContentHash
 boolean maintainContentHashes
 
-void putFile(Path dstPath, FileComponent fileToPut)
 
+### Operations
+
+Put files:
+void putFile(Path dstPath, FileComponent fileToPut)
+Call putComponent on root, see [[FolderComposite.putComponent()|TODO]] for more. (same for other operations)
+Get files:
 FileComponent getFile(Path fileToGet)
 
 FileComponent getOrCreateFileComponent(Path path, Boolean isFile, IFileEventManager eventManager)
+
+Delete files:
 
 FileComponent deleteFile(Path fileToDelete) 

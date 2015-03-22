@@ -6,3 +6,10 @@ PUT:
 * delete of previous component
 * set parent
 * bubble isSynchronized = true
+
+GET:
+
+DELETE:
+* update content hash and structure hash
+* remove from children
+* remove contents from file component queue

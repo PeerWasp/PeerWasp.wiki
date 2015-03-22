@@ -1,5 +1,7 @@
 The State Machine is an important component of the PeerWasp core. It is used to provide a state for each file in the user's PeerWasp folder to decide how upcoming file events have to be handled.
 
+TODO: WHAT EXACTLY IS THE STATE MACHINE (ACTION + STATE)
+
 * [[Important introductive remark|state-machine#important-introductive-remark]]
 * [[The bigger picture|state-machine#the-bigger-picture]]
 * [[General information|state-machine#general-information]]

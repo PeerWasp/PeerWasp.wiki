@@ -13,7 +13,7 @@
       * [[Action|action]]
         * [[Current State / Next State|Current-State-/-Next-State]]
         * [[Event handlers|Event-handlers]]
-    * [[FileComponentQueue|filecomponentqueue]]
+    * [[Aggregation queue|aggregation-queue]]
     * [[ActionExecutor|actionExecutor]]
   * [[Force synchronization|force-synchronization]]
   * [[AbstractActionState|abstractactionstate]]

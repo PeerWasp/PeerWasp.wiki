@@ -8,14 +8,33 @@ Common attributes and methods have been merged into an abstract base class `Abst
 
 ![](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/FileComposite_simple.png)
 
-Abstract FileComponent
+### AbstractFileComponent
 
-Properties:
-* IAction action: Binds this `AbstractFileComponent` to an `Action instance (and vice-versa). `Action` encapsulates the state machine from the `AbstractFileComponent and is responsible to handle events and switch the state as described [[here|TODO]].
-* String contentHash: A hash representing the content of an `AbstractFileComponent`. The computation of this content hash is different for files (`FileLeaf`) and folders (`FolderComposite`). Where as the content hash of a file is simply computed by reading the whole file content (no meta data) and computing the hash over it, the content hash of a folder is a hash over all the content hashes of it's children. This makes computing content hashes for folders very easy and fast once the content hashs for all contained files are computed. The content hash is important for two operations. First of all, equal content hashes are a prerequisite to detect move operations from delete and create events as described [[here|TODO]]. Addtionally, the content hash makes it possible to track down changes to verify if modify events triggered by the file system did originate from content changes. This is important since changes of the meta data of a file trigger modify events as well. Content hashes are used for folders as well to easily track down changes in the file tree. It is very easy to verify that a certain subtree did not change by checking the content hash of the subtree's root folder.
+#### Properties:
+* `IAction action`: Binds this `AbstractFileComponent` to an `Action instance (and vice-versa). `Action` encapsulates the state machine from the `AbstractFileComponent and is responsible to handle events and switch the state as described [[here|TODO]].
+* `String contentHash`: A hash representing the content of an `AbstractFileComponent`. The computation of this content hash is different for files (`FileLeaf`) and folders (`FolderComposite`). Where as the content hash of a file is simply computed by reading the whole file content (no meta data) and computing the hash over it, the content hash of a folder is a hash over all the content hashes of it's children. This makes computing content hashes for folders very easy and fast once the content hashs for all contained files are computed. The content hash is important for two operations. First of all, equal content hashes are a prerequisite to detect move operations from delete and create events as described [[here|TODO]]. Addtionally, the content hash makes it possible to track down changes to verify if modify events triggered by the file system did originate from content changes. This is important since changes of the meta data of a file trigger modify events as well. Content hashes are used for folders as well to easily track down changes in the file tree. It is very easy to verify that a certain subtree did not change by checking the content hash of the subtree's root folder.
 
-* boolean isSynchronized: This boolean flag indicates if the file or folder is synchronized onto this machine. This is important because of the selective synchronization feature allowing to locally delete files. Since events for such files still need to be handled in certain cases, they are kept in the file tree, but are clearly marked as not synchronized (or, interchangably, soft-deleted.) 
+* `boolean isSynchronized`: This boolean flag indicates if the file or folder is synchronized onto this machine. This is important because of the selective synchronization feature allowing to locally delete files. Since events for such files still need to be handled in certain cases, they are kept in the file tree, but are clearly marked as not synchronized (or, interchangably, soft-deleted.) 
 
-* boolean isUploaded: This boolean flad indicates if the file was uploaded to the network yet or not. Hence, it is initially false for locally created files and is set to true once the upload was successful. This property is needed to enforce a specific order in uploading files. This is important since Hive2Hive does not allow to add files if the containing folder has not been manually created in the network yet. This, it is mandatory that the parent folder was uploaded before if a new file should be uploaded.
+* `boolean isUploaded`: This boolean flad indicates if the file was uploaded to the network yet or not. Hence, it is initially false for locally created files and is set to true once the upload was successful. This property is needed to enforce a specific order in uploading files. This is important since Hive2Hive does not allow to add files if the containing folder has not been manually created in the network yet. This, it is mandatory that the parent folder was uploaded before if a new file should be uploaded.
 
-* FolderComposite parent: A file often needs access to its parent folder, e.g. to check if it was uploaded before as discussed in the last paragraph. Another case is a changing content hash. Since the parent folders content hash is defined as a hash over the content hashes of all it's children, the child triggers a content hash update on the parent once its own content hash changes.
+* `FolderComposite parent`: A file often needs access to its parent folder, e.g. to check if it was uploaded before as discussed in the last paragraph. Another case is a changing content hash. Since the parent folders content hash is defined as a hash over the content hashes of all it's children, the child triggers a content hash update on the parent once its own content hash changes.
+
+***
+
+### FolderComposite
+
+#### Properties
+
+* `SortedMap<Path, FileComponent> children`: This map is used to store references to all folder and files contained in this folder, ordered by their paths. This map is important in the methods to manipulate the content of the folder, which are discussed below.
+
+* `String structureHash`: This hash is only defined for folders since it is meaningless for simple files. It is a hash over the paths of all contained files and folders which is used to represent the content of the folder on a higher level, without considering the content of simple files. `structureHash` is important to detect folder moves as described [[here|TODO]].
+
+#### Methods
+
+* `void putComponent(Path path, FileComponent toPut)`:
+This method is used by `FileTree` or recursively by itself to traverse the folder structure and put a new file or folder into the tree. If there already exists a file with this path, it is removed and replaced.
+
+* `FileComponent getComponent(Path path)`: Returns the `FileComponent` with the provided path or `null` if it does not exist.
+
+* `FileComponent deleteComponent(path path)`: Deletes the `FileComponent` with the provided path and returns it or `null` if it did not exist.

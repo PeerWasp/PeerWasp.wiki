@@ -34,13 +34,13 @@ This section shows the different stages of the file event aggregation.
 ![event aggregation](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/event_aggregation.png)
 
 ##Event sources
-The `FolderWatchService` reports file events from the file system. The `MessageBus` is used by Hive2Hive and GUI components to publish events.
+The `FolderWatchService` reports file events from the file system. The `MessageBus` is used by Hive2Hive and GUI components to publish events. A list of events is accessible [[here|List-of-file-events]].
 
 ##FileEventManager
-The `FileEventManager` has a reference to the `FileTree` which represents the hierarchy of folders and files in the user's PeerWasp domain as `FileComponents`. The `FileTree` is used to receive the file's `FileComponent` and forward the event to it's State Machine. The State Machine is encapsulated in an instance variable of type `Action`.
+The `FileEventManager` has a reference to the `FileTree` which represents the hierarchy of folders and files in the user's PeerWasp domain as `FileComponents`. The `FileTree` is used to receive the file's `FileComponent` and forward the event to it's State Machine. Detailed information about the `FileEventManager` is provided [[here| fileeventmanager]].
 
 ##State Machine
-The "State machine" for each file is an umbrella term covering  an instance of a class extending `AbstractActionState`, which defines the current state of the file, and an instance of `Action` to maintain the state. More detailed, the `Action` instance forwards the event to it's `AbstractActionState currentState` instance variable to perform state-specific event handling. This includes updating hashes, attaching or detaching `FileComponents` from the `FileTree`, putting the `FileComponent` into the `fileComponentQueue` of the `FileEventManager`, and so on. Finally, the `currentState` is changed to a new state, defined by the event and the previous `currentState.
+The "State machine" for each file is an umbrella term covering  an instance of a class extending `AbstractActionState`, which defines the current state of the file, and an instance of `Action` to maintain the state. More detailed, the `Action` instance forwards the event to it's `AbstractActionState currentState` instance variable to perform state-specific event handling. This includes updating hashes, attaching or detaching `FileComponents` from the `FileTree`, putting the `FileComponent` into the `fileComponentQueue` of the `FileEventManager`, and so on. Finally, the `currentState` is changed to a new state, defined by the event and the previous `currentState. The state machine is documented [[here| State-Machine]].
 
 ##ActionExecutor
-The `ActionExecutor` checks periodically the `fileComponentQueue`, is outstanding operations are ready to be executed. Ready means in this context that the timestamp indicating the last file event has a minimal age.
+The `ActionExecutor` checks periodically the `fileComponentQueue`, is outstanding operations are ready to be executed. Ready means in this context that the timestamp indicating the last file event has a minimal age. More information about the `ActionExecutor` is provided [[here|ActionExecutor]].

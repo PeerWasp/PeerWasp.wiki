@@ -84,6 +84,9 @@ Using a tree-like structure makes operations that depend on the hierarchy of the
 The following methods are just wrapper for very similar methods invoked on the `FolderComposite rootOfFileTree`, since manipulating the content of a folder is implemented as the corresponding folder's responsibility.
 
 * `void putFile(Path dstPath, FileComponent fileToPut)`: Used to attach a file or folder to the tree, internally calls `rootOfFileTree.putComponent(dstPath, fileToPut);`.
+
 * `FileComponent getFile(Path fileToGet)`:  Used to get a file or folder from the tree, internally calls rootOfFileTree.getComponent(fileToGet);
+
 * `FileComponent getOrCreateFileComponent(Path path, Boolean isFile, IFileEventManager eventManager)`: Also calls `rootOfFileTree.getComponent(fileToGet);` to return an existing file or folder. However, in case it does not exist yet, it is created and returned, **__but not yet attached to the tree__**. This is done later in the event handling procedure.
+
 * `FileComponent deleteFile(Path fileToDelete)`: Used to delete a file from the tree, internally calls rootOfFileTree.deleteComponent(fileToDelete);`.

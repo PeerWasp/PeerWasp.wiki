@@ -44,3 +44,7 @@ The "State machine" for each file is an umbrella term covering  an instance of a
 
 ##ActionExecutor
 The `ActionExecutor` checks periodically the `fileComponentQueue`, is outstanding operations are ready to be executed. Ready means in this context that the timestamp indicating the last file event has a minimal age. More information about the `ActionExecutor` is provided [[here|ActionExecutor]].
+
+***
+
+Next page: [[List of file events|List-of-file-events]]

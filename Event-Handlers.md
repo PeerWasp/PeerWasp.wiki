@@ -1,5 +1,5 @@
 ## Event Handler Overview
-For the sake of completeness we provide an exhaustive list on all event handlers in Action.java.
+For the sake of completeness we provide an exhaustive list on all event handlers in `Action`. It should be clear on a first glance to which events the handlers belong. Further information about the various kinds of events can be found [[here|List-of-file-events]].
 
 * Local event handlers: Handle events produced by the file system and observed by the `FolderWatchService`:
  * `handleLocalCreateEvent()`

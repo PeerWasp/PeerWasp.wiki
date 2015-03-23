@@ -2,6 +2,8 @@ The `FileEventManager` is the connection between event sources like the `FolderW
 
 The following section provides bullet points summarizing the handling of the various events from the `FileEventManager`'s perspective.
 
+***
+
 * [[Properties|fileeventmanager#properties]]
 * [[Handlers|fileeventmanager#handlers]]
   * [[File system|fileeventmanager#file-system]]

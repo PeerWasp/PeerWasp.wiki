@@ -33,7 +33,7 @@ The following section provides bullet points summarizing the handling of the var
 
 * `FileTree fileTree`: reference to the file tree, needed to get the `FileComponent` to which a event belongs.
 
-* `FileComponentQueue fileComponentQueue`: stores `FileComponents` with pending operations resulting from previously handled events.
+* `FileComponentQueue fileComponentQueue`: stores `FileComponents` with pending operations resulting from previously handled events (see [[aggregation queue|aggregation-queue]]).
 
 ##Handlers
 This section describes the event handlers in the `FileEventManager` grouped by the source of the event.
@@ -45,7 +45,7 @@ The file system produces events when files are created, deleted, or modified. Th
 
 Occurs when a new file or folder appears on the hard-disk.
 
-1. Get the `FileComponent` from the `FileTree
+1. Get the `FileComponent` from the `FileTree`
 2. Mark it as synchronized (`fileComponent.setSynchronized(true)`)
 3. If it is a folder, use the `FileWalker` to discover the folder's structure (to detect a [folder move|folder-move]].
 4. Forward the event to the `FileComponent`'s State Machine (`Action.handleLocalCreateEvent()`).
@@ -117,7 +117,7 @@ Triggered when a file has been moved on another machine.
 
 1. Get the source `FileComponent` from the `FileTree`
 2. Forward the event to its State Machine (`Action.handleRemoteMoveEvent(Path target)
-3. Publish a message about the event to inform the GUI with `messageBus.publish(new RemoteFileMovedMessage(FileInfo srcFile, FileInfo dstFile));
+3. Publish a message about the event to inform the GUI with `messageBus.publish(new RemoteFileMovedMessage(FileInfo srcFile, FileInfo dstFile))`;
 
 
 ####public void onFileShare(IFileShareEvent fileEvent)

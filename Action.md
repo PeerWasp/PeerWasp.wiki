@@ -1,20 +1,20 @@
 The `Action` is the context in the state pattern used to implement the State Machine as shown [[here|State-Machine#the-bigger-picture]]. It contains a state which can be changed. Besides that, `Action` maintains information related to network operation. Examples are whether there is currently a network operation running on this file or not, if the State Machine observed a change during the last execution, how any attempts have been used to execute an operation, when the last event occured, and so on.
 
 ##Useful methods
-`setFile() /getFile()`: To set and get the `FileComponent` associated with this object. `Action` maintains the state for this `FileComponent`
+* `setFile() /getFile()`: To set and get the `FileComponent` associated with this object. `Action` maintains the state for this `FileComponent`
 
-`getExecutionAttempts()`: To maintain the number of attempts to execute the pending operation.
+* `getExecutionAttempts()`: To maintain the number of attempts to execute the pending operation.
 
-`isExecuting()`: Returns true if currently an operation is running.
+* `isExecuting()`: Returns true if currently an operation is running.
 
-`onSucceeded()`: To execute code after an operation was successful. The `isExecuting` flag is set to false, and the `currentState` is set to the `nextState`. Besides that, the execution attempts are set back to 0. 
+* `onSucceeded()`: To execute code after an operation was successful. The `isExecuting` flag is set to false, and the `currentState` is set to the `nextState`. Besides that, the execution attempts are set back to 0. 
 
-`onFailed()`: Sets the `isExecuting` flag to false, but does not change the `currentState`.
+* `onFailed()`: Sets the `isExecuting` flag to false, but does not change the `currentState`.
 updateTimeAndQueue(): Updates the timestamp of this object and updates the `FileEventManager.fileComponentQueue` accordingly.
 
-`getChangedWhileExecuted()`: Indicates whether the file changed during the last execution because of another event.
+* `getChangedWhileExecuted()`: Indicates whether the file changed during the last execution because of another event.
 
-`execute(IFileManager)`: Is called by the `ActionExecutor` and calls itself the `execute()` method of the `currentState` to start the intended network operation.
+* `execute(IFileManager)`: Is called by the `ActionExecutor` and calls itself the `execute()` method of the `currentState` to start the intended network operation.
 
 
 ##Maintain two states

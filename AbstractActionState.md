@@ -16,7 +16,7 @@ The reason behind these two methods is that the states extending `AbstractAction
 ##Event handlers
 
 ####handleLocalCreate()
-1. Perform the task [[updateTimeAndQueue|TODO]].
+1. Perform the task [[updateTimeAndQueue|filecomponentqueue#update-an-actions-timestamp-and-restore-the-queue-order]].
 2. Change to `LocalCreateState`.
 
 ####handleLocalDelete()

@@ -1,6 +1,4 @@
-The State Machine is an important component of the PeerWasp core. It is used to provide a state for each file in the user's PeerWasp folder to decide how upcoming file events have to be handled.
-
-TODO: WHAT EXACTLY IS THE STATE MACHINE (ACTION + STATE)
+The _state machine_ for each file is an umbrella term covering an instance of a class extending AbstractActionState, which defines the current state of the file, and an instance of Action to maintain this state. The state machine is an important component of the PeerWasp core. It is used to provide a state for each file in the user's PeerWasp folder to decide how upcoming file events have to be handled.
 
 ***
 
@@ -113,3 +111,7 @@ This event (rd) corresponds to a hard-delete on another device. Thus, the file h
 A remote move does not require any kind of network interactive operation, but only a local move. As this handling is straight forward, no particular state is required. Before the file is moved on the harddisk, the `FileComponent` of the file is moved in the `FileTree`. This has the convenient side effect that the delete and create event (ld/lc) introduced by the move operation on the file system are not mistaken as a local move operation. This is because the file on which the local create event (lc) occurs is not in the `InitialState` (but e.g. in the `EstablishedState`, in which the handling of the local create event has no effect), and the source file is already removed from the `FileTree`.
 
 ![remote update illustration](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/remoteupdate.PNG)
+
+***
+
+Next page: [[Action|Action]]

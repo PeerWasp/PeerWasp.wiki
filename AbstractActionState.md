@@ -23,11 +23,11 @@ The reason behind these two methods is that the states extending `AbstractAction
 1. Perform the task [[updateTimeAndQueue|filecomponentqueue#update-an-actions-timestamp-and-restore-the-queue-order]]
 2. Set the `FileComponent` to soft-deleted (fileComponent.setIsSynchronized(false)).
 3. If it is a file (`FileLeaf`):
-  1. If the event on this file is part of a [[swapped move operation|TODO]], initiate it.
-  2. Else, put the `FileLeaf` to the [[deleted files|TODO]], in case this event is part of a regular [[move operation|TODO]].
+  1. If the event on this file is part of a [[swapped move operation|Behind-moving-files#swapped-move]], initiate it.
+  2. Else, put the `FileLeaf` to the [[deleted files|TODO]], in case this event is part of a regular [[move operation|Behind-moving-files#simple-move]].
 4. Else it is a folder (`FolderComposite`):
-  1. If the event on this folder is part of a [[swapped move operation|TODO]], initiate it.
-  2. Else, put the `FolderCompsite` to the [[deleted folders|TODO]], in case this event is part of a regular [[move operation|TODO]].
+  1. If the event on this folder is part of a [[swapped move operation|Behind-moving-files#swapped-move]], initiate it.
+  2. Else, put the `FolderCompsite` to the [[deleted folders|TODO]], in case this event is part of a regular [[move operation|Behind-moving-files#simple-move]].
 5. In any case, update the `contentHash` and `structureHash` of the parent, since this event indicates the remove of a file.
 6. Change the state of this (and if it's a folder, of all its children) to the `InitialState`.
   

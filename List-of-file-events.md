@@ -17,3 +17,7 @@ The state machine aggregates the following events:
 * Remote delete: a file was hard-deleted on another machine, delete it locally
 * Remote update: a file was updated on another machine, download it if desired
 * Remote move: a file was moved on another machine, move it locally
+
+***
+
+Next page: [[FileEventManager|fileeventManager]]

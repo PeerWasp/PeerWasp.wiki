@@ -1,3 +1,19 @@
+This page describes how files and folder are represented in PeerWasp.
+
+* [[The composite| files-and-folders#the-composite]]
+  * [[AbstractFileComponent | files-and-folders#AbstractFileComponent]]
+    * [[AbstractFileComponent properties| files-and-folders#abstractfilecomponent-properties]]
+    * [[AbstractFileComponent methods| files-and-folders#abstractfilecomponent-methods]]
+  * [[FolderComposite| files-and-folders#foldercomposite]]
+    * [[FolderComposite properties| files-and-folders#foldercomposite-properties]]
+    * [[FolderComposite methods| files-and-folders#foldercomposite-methods]]
+* [[FileTree| files-and-folders#filetree]]
+  * [[Why a tree?|files-and-folders#why-a-tree]]
+  * [[FileTree properties|files-and-folders#filetree-properties]]
+  * [[FileTree methods| files-and-folders#filetree-methods]]
+
+## The composite
+
 The relationship between a folder containting files and additional folders is reasonably implemented with help of the [compsite pattern](Composite pattern). The following classes represent the roles of the pattern in our implementation:
 
 * _Component_: FileComponent (interface)
@@ -10,7 +26,7 @@ Common attributes and methods have been merged into an abstract base class `Abst
 
 ### AbstractFileComponent
 
-#### Properties:
+#### AbstractFileComponent properties:
 * `IAction action`: Binds this `AbstractFileComponent` to an `Action instance (and vice-versa). `Action` encapsulates the state machine from the `AbstractFileComponent and is responsible to handle events and switch the state as described [[here|TODO]].
 * `String contentHash`: A hash representing the content of an `AbstractFileComponent`. The computation of this content hash is different for files (`FileLeaf`) and folders (`FolderComposite`). Where as the content hash of a file is simply computed by reading the whole file content (no meta data) and computing the hash over it, the content hash of a folder is a hash over all the content hashes of it's children. This makes computing content hashes for folders very easy and fast once the content hashs for all contained files are computed. The content hash is important for two operations. First of all, equal content hashes are a prerequisite to detect move operations from delete and create events as described [[here|TODO]]. Addtionally, the content hash makes it possible to track down changes to verify if modify events triggered by the file system did originate from content changes. This is important since changes of the meta data of a file trigger modify events as well. Content hashes are used for folders as well to easily track down changes in the file tree. It is very easy to verify that a certain subtree did not change by checking the content hash of the subtree's root folder.
 
@@ -47,11 +63,11 @@ The root of the file tree is defined by the path of the user's PeerWasp folder. 
 
 The file tree is not only used to keep the representation of the user's file up-to-date. The `FileTree` class does also provide `SetMultimap`s needed to detect and perform move operations. Move operations, as well as the `SetMultimap`s are described [[here|TODO]].
 
-## Why a tree an not a simple file list
+### Why a tree?
 
 * Hierarchical relations (move / hierarchical hashes)
 
-##Implementation
+### FileTree properties
 
 `FolderComposite rootOfFileTree`
 SetMultimap<String, FolderComposite> deletedByStructureHash
@@ -61,7 +77,7 @@ SetMultimap<String, FileComponent> createdByContentHash
 boolean maintainContentHashes
 
 
-### Operations
+### FileTree methods
 
 Put files:
 void putFile(Path dstPath, FileComponent fileToPut)

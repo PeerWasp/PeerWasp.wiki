@@ -1,5 +1,7 @@
 This page describes how files and folder are represented in PeerWasp.
 
+***
+
 * [[The composite| files-and-folders#the-composite]]
   * [[AbstractFileComponent | files-and-folders#AbstractFileComponent]]
     * [[AbstractFileComponent properties| files-and-folders#abstractfilecomponent-properties]]
@@ -11,6 +13,8 @@ This page describes how files and folder are represented in PeerWasp.
   * [[Why a tree?|files-and-folders#why-a-tree]]
   * [[FileTree properties|files-and-folders#filetree-properties]]
   * [[FileTree methods| files-and-folders#filetree-methods]]
+
+***
 
 ## The composite
 

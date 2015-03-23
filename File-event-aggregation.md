@@ -1,5 +1,7 @@
 File event aggregation is a core concept in PeerWasp. The idea behind file event aggregation is to consider a sequence of timely close events as a single event and, therefore, trigger a single operation when the aggregation concludes.
 
+***
+
 * [[Why we aggregate events|file-event-aggregation#why-we-aggregate-events]]
 * [[How it works in a nutshell|file-event-aggregation#how-it-works-in-a-nutshell]]
 * [[Implementation|file-event-aggregation#implementation]]
@@ -7,6 +9,8 @@ File event aggregation is a core concept in PeerWasp. The idea behind file event
   * [[FileEventManager|file-event-aggregation#fileeventmanager]]
   * [[State Machine|file-event-aggregation#state-machine]]
   * [[ActionExecutor|file-event-aggregation#actionexecutor]]
+
+***
 
 #Why we aggregate events
 

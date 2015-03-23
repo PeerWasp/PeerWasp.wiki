@@ -16,5 +16,6 @@ Properties:
 
 * boolean isSynchronized: This boolean flag indicates if the file or folder is synchronized onto this machine. This is important because of the selective synchronization feature allowing to locally delete files. Since events for such files still need to be handled in certain cases, they are kept in the file tree, but are clearly marked as not synchronized (or, interchangably, soft-deleted.) 
 
-* boolean isUploaded: This boolean flad indicates 
-* FolderComposite parent
+* boolean isUploaded: This boolean flad indicates if the file was uploaded to the network yet or not. Hence, it is initially false for locally created files and is set to true once the upload was successful. This property is needed to enforce a specific order in uploading files. This is important since Hive2Hive does not allow to add files if the containing folder has not been manually created in the network yet. This, it is mandatory that the parent folder was uploaded before if a new file should be uploaded.
+
+* FolderComposite parent: A file often needs access to its parent folder, e.g. to check if it was uploaded before as discussed in the last paragraph. Another case is a changing content hash. Since the parent folders content hash is defined as a hash over the content hashes of all it's children, the child triggers a content hash update on the parent once its own content hash changes.

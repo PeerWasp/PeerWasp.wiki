@@ -1,4 +1,4 @@
-`Action` maintains two states concurrently, namely the `AbstractActionState currentState` and the `AbstractActionState nextState`. Once the file event aggregation is finished and the execution is started, the `currentState` cannot be changed until the execution concludes. There are mainly two reasons for that:
+`Action` maintains two states concurrently, namely the `AbstractActionState currentState` and the `AbstractActionState nextState`. Once the file event aggregation is finished and the network operation is started, the `currentState` cannot be changed until the execution concludes. There are mainly two reasons for that:
 
 * **Network operations can fail**, and the type of the operation (which is defined by the state) needs to be remembered for future execution attempts. If we transition into the `EstablishedState` to early, this information is lost.
 

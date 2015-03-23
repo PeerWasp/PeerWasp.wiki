@@ -21,14 +21,15 @@ This page describes how files and folder are represented in PeerWasp.
 The relationship between a folder containting files and additional folders is reasonably implemented with help of the [compsite pattern](Composite pattern). The following classes represent the roles of the pattern in our implementation:
 
 * _Component_: FileComponent (interface)
-* _Leaf_: FileLeaf
-* _Composite_: FolderComposite
+* _Leaf_: FileLeaf (for files)
+* _Composite_: FolderComposite (for folders)
 
-Common attributes and methods have been merged into an abstract base class `AbstractFileComponent` as shown in the figure below.
+Common attributes and methods have been merged into an abstract base class `AbstractFileComponent` as shown in the figure below. Since the `FileLeaf` does not add much to the base class, its documentation is omitted here.
 
 ![](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/FileComposite_simple.png)
 
 ### AbstractFileComponent
+
 
 #### AbstractFileComponent properties:
 * `IAction action`: Binds this `AbstractFileComponent` to an `Action instance (and vice-versa). `Action` encapsulates the state machine from the `AbstractFileComponent and is responsible to handle events and switch the state as described [[here|TODO]].
@@ -43,6 +44,7 @@ Common attributes and methods have been merged into an abstract base class `Abst
 ***
 
 ### FolderComposite
+This class is used to represent folders. We document the major differences to the base class `AbstractFileComponent` here.
 
 #### Properties
 
@@ -68,29 +70,20 @@ The root of the file tree is defined by the path of the user's PeerWasp folder. 
 The file tree is not only used to keep the representation of the user's file up-to-date. The `FileTree` class does also provide `SetMultimap`s needed to detect and perform move operations. Move operations, as well as the `SetMultimap`s are described [[here|TODO]].
 
 ### Why a tree?
-
-* Hierarchical relations (move / hierarchical hashes)
+Using a tree-like structure makes operations that depend on the hierarchy of the files much easier. For example, consider moving a folder. The file tree makes it possible to detach a sub-tree from one branch and and add it to another, which is a very straightforward and convernient handling. Other data structures (we considered simple `List<FileComponent>` and `Map<Path, FileComponent>` as well) make the handling of this operation cumbersome, as all elements contained in the subtree need to be searched and replaced accordingly accordingly.
 
 ### FileTree properties
 
-`FolderComposite rootOfFileTree`
-SetMultimap<String, FolderComposite> deletedByStructureHash
-SetMultimap<String, FolderComposite> createdByStructureHash
-SetMultimap<String, FileComponent> deletedByContentHash
-SetMultimap<String, FileComponent> createdByContentHash
-boolean maintainContentHashes
+* `FolderComposite rootOfFileTree`: This represents the root folder, i.e. the folder selected by the user containing all the synchronized files.
+
+* `SetMultimap<String, FileComponent> deletedByContentHash`: This SetMultimap is used to store a recently deleted `FileComponent` instance by its content hash. This is important to detect move operations as described [[here|TODO]]
+* SetMultimap<String, FileComponent> createdByContentHash: Similar to `deletedByContentHash`, this property is used to detect swapped move operations, where the create event preceeds the delete event as described [[here|TODO]].
 
 
 ### FileTree methods
+The following methods are just wrapper for very similar methods invoked on the `FolderComposite rootOfFileTree`, since manipulating the content of a folder is implemented as the corresponding folder's responsibility.
 
-Put files:
-void putFile(Path dstPath, FileComponent fileToPut)
-Call putComponent on root, see [[FolderComposite.putComponent()|TODO]] for more. (same for other operations)
-Get files:
-FileComponent getFile(Path fileToGet)
-
-FileComponent getOrCreateFileComponent(Path path, Boolean isFile, IFileEventManager eventManager)
-
-Delete files:
-
-FileComponent deleteFile(Path fileToDelete) 
+* `void putFile(Path dstPath, FileComponent fileToPut)`: Used to attach a file or folder to the tree, internally calls `rootOfFileTree.putComponent(dstPath, fileToPut);`.
+* `FileComponent getFile(Path fileToGet)`:  Used to get a file or folder from the tree, internally calls rootOfFileTree.getComponent(fileToGet);
+* `FileComponent getOrCreateFileComponent(Path path, Boolean isFile, IFileEventManager eventManager)`: Also calls `rootOfFileTree.getComponent(fileToGet);` to return an existing file or folder. However, in case it does not exist yet, it is created and returned, **__but not yet attached to the tree__**. This is done later in the event handling procedure.
+* `FileComponent deleteFile(Path fileToDelete)`: Used to delete a file from the tree, internally calls rootOfFileTree.deleteComponent(fileToDelete);`.

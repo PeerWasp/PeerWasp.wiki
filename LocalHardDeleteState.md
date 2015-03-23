@@ -6,7 +6,7 @@ This state is for locally hard-deleted files (deleted with the intention to remo
 The local delete event is expected in this state, as the user hard-deleted the file using the context menu in either the Windows Explorer or the Synchronization view. As a reaction, the file was removed from the local file system and produced this event.
 
 1. Delete the file from the `FileTree`.
-2. Perform the task [[updateTimeAndQueue|TODO]].
+2. Perform the task [[updateTimeAndQueue|Aggregation-Queue#update-an-actions-timestamp-and-restore-the-queue-order]].
 3. Stay in the `LocalHardDeleteState`.
 
 #### handleRemoteDelete()
@@ -18,7 +18,7 @@ The same file was hard-deleted in the meantime on another device. Hence, the Hiv
 #### handleRemoteMove(Path target)
 The file was moved in the meantime. Since it seems still to be used, we ommit the hard-delete in this case and initiate a download of the file to the target path of the move operation.
 
-1. Perform the task [[updateTimeAndQueue|TODO]].
+1. Perform the task [[updateTimeAndQueue|Aggregation-Queue#update-an-actions-timestamp-and-restore-the-queue-order]].
 2. Create and put a new `FileComponent to the `FileTree` under the `target` path.
 3. Handle the remote create event on this new file.
 4. Stay in the `LocalHardDeleteState

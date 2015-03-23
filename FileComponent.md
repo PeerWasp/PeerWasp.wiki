@@ -7,3 +7,14 @@ The relationship between a folder containting files and additional folders is re
 Common attributes and methods have been merged into an abstract base class `AbstractFileComponent` as shown in the figure below.
 
 ![](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/FileComposite_simple.png)
+
+Abstract FileComponent
+
+Properties:
+* IAction action: Binds this `AbstractFileComponent` to an `Action instance (and vice-versa). `Action` encapsulates the state machine from the `AbstractFileComponent and is responsible to handle events and switch the state as described [[here|TODO]].
+* String contentHash: A hash representing the content of an `AbstractFileComponent`. The computation of this content hash is different for files (`FileLeaf`) and folders (`FolderComposite`). Where as the content hash of a file is simply computed by reading the whole file content (no meta data) and computing the hash over it, the content hash of a folder is a hash over all the content hashes of it's children. This makes computing content hashes for folders very easy and fast once the content hashs for all contained files are computed. The content hash is important for two operations. First of all, equal content hashes are a prerequisite to detect move operations from delete and create events as described [[here|TODO]]. Addtionally, the content hash makes it possible to track down changes to verify if modify events triggered by the file system did originate from content changes. This is important since changes of the meta data of a file trigger modify events as well. Content hashes are used for folders as well to easily track down changes in the file tree. It is very easy to verify that a certain subtree did not change by checking the content hash of the subtree's root folder.
+
+* boolean isSynchronized: This boolean flag indicates if the file or folder is synchronized onto this machine. This is important because of the selective synchronization feature allowing to locally delete files. Since events for such files still need to be handled in certain cases, they are kept in the file tree, but are clearly marked as not synchronized (or, interchangably, soft-deleted.) 
+
+* boolean isUploaded: This boolean flad indicates 
+* FolderComposite parent

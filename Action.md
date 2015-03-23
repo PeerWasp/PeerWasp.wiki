@@ -1,4 +1,4 @@
-The `Action` is the context in the state pattern used to implement the State Machine as shown [[here|State-Machine#the-bigger-picture]. It contains a state which can be changed. Besides that, `Action` maintains information related to network operation. Examples are whether there is currently a network operation running on this file or not, if the State Machine observed a change during the last execution, how any attempts have been used to execute an operation, when the last event occured, and so on.
+The `Action` is the context in the state pattern used to implement the State Machine as shown [[here|State-Machine#the-bigger-picture]]. It contains a state which can be changed. Besides that, `Action` maintains information related to network operation. Examples are whether there is currently a network operation running on this file or not, if the State Machine observed a change during the last execution, how any attempts have been used to execute an operation, when the last event occured, and so on.
 
 ##Useful methods
 `setFile() /getFile()`: To set and get the `FileComponent` associated with this object. `Action` maintains the state for this `FileComponent`

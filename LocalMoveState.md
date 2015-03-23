@@ -3,7 +3,7 @@
 #### handleRemoteDelete()
 The moved files was hard-deleted on another device. Since it is still used, upload it again. However, the history of the file is lost due to the hard-delete.
 
-1. Perform the task [[updateTimeAndQueue|TODO]].
+1. Perform the task [[updateTimeAndQueue|Aggregation-Queue#update-an-actions-timestamp-and-restore-the-queue-order]].
 2. Change to `LocalCreateState`.
 
 #### handleRemoteCreate (), handleRemoteMove (), handleRemoteUpdate ()

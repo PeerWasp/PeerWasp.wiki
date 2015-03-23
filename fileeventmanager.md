@@ -153,3 +153,7 @@ Triggered by the user in the view "Settings > Synchronization" by re-checking un
 1. Get the `FileComponent` from the `FileTree`
 2. Set the `FileComponent` to synchronized (`fileComponent.setIsSynchronized(true)`)
 3. Trigger the `onFileAdd(FileAddEvent)` to fake a remote create event and initiate the download of the file.
+
+***
+
+Next page: [[State machine| State-Machine]]

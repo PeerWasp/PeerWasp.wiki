@@ -16,11 +16,11 @@ The reason behind these two methods is that the states extending `AbstractAction
 ##Event handlers
 
 ####handleLocalCreate()
-1. Perform the task [[updateTimeAndQueue|filecomponentqueue#update-an-actions-timestamp-and-restore-the-queue-order]].
+1. Perform the task [[updateTimeAndQueue|Aggregation-Queue#update-an-actions-timestamp-and-restore-the-queue-order]].
 2. Change to `LocalCreateState`.
 
 ####handleLocalDelete()
-1. Perform the task [[updateTimeAndQueue|filecomponentqueue#update-an-actions-timestamp-and-restore-the-queue-order]]
+1. Perform the task [[updateTimeAndQueue|Aggregation-Queue#update-an-actions-timestamp-and-restore-the-queue-order]]
 2. Set the `FileComponent` to soft-deleted (fileComponent.setIsSynchronized(false)).
 3. If it is a file (`FileLeaf`):
   1. If the event on this file is part of a [[swapped move operation|Behind-moving-files#swapped-move]], initiate it.
@@ -33,11 +33,11 @@ The reason behind these two methods is that the states extending `AbstractAction
   
 
 ####handleLocalHardDelete()
-1. Perform the task [[updateTimeAndQueue|filecomponentqueue#update-an-actions-timestamp-and-restore-the-queue-order]].
+1. Perform the task [[updateTimeAndQueue|Aggregation-Queue#update-an-actions-timestamp-and-restore-the-queue-order]].
 2. Change the state to `LocalHardDeleteState`.
 
 ####handleLocalUpdate()
-1. Perform the task [[updateTimeAndQueue|filecomponentqueue#update-an-actions-timestamp-and-restore-the-queue-order]].
+1. Perform the task [[updateTimeAndQueue|Aggregation-Queue#update-an-actions-timestamp-and-restore-the-queue-order]].
 2. Change the state to `LocalUpdateState`.
 
 ####handleLocalMove(Path)
@@ -45,12 +45,12 @@ Local move operations are generally performed on the source of a move operation,
 
 1. For that reason, set this `FileComponent` and all its descendants recursively to synchronized.
 2. Put this `FileComponent` (which could be a big folder structure) to the `FileTree`.
-3. Perform the task [[updateTimeAndQueue|filecomponentqueue#update-an-actions-timestamp-and-restore-the-queue-order]].
+3. Perform the task [[updateTimeAndQueue|Aggregation-Queue#update-an-actions-timestamp-and-restore-the-queue-order]].
 4. Change the state to `LocalMoveState`
 
 
 ####handleRemoteCreate()
-1. Perform the task [[updateTimeAndQueue|filecomponentqueue#update-an-actions-timestamp-and-restore-the-queue-order]].
+1. Perform the task [[updateTimeAndQueue|Aggregation-Queue#update-an-actions-timestamp-and-restore-the-queue-order]].
 2. Change the state to `RemoteCreateState`
 
 ####handleRemoteDelete()
@@ -60,7 +60,7 @@ Local move operations are generally performed on the source of a move operation,
 4. Change the state to `InitialState`.
 
 ####handleRemoteUpdate()
-1. Perform the task [[updateTimeAndQueue|filecomponentqueue#update-an-actions-timestamp-and-restore-the-queue-order]].
+1. Perform the task [[updateTimeAndQueue|Aggregation-Queue#update-an-actions-timestamp-and-restore-the-queue-order]].
 2. Change the state to `RemoteUpdateState`
 
 ####handleRemoteMove(Path target)

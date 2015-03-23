@@ -1,0 +1,5 @@
+The aggregation queue is used to store files which need to start some kind of network operation. The aggregation queue is of type `FileComponentQueue`, which itself is a wrapper class for a `java.util.concurrent.PriorityBlockingQueue<FileComponent>(int, FileActionTimeComparator)`. It is used to store `FileComponent`s ordered by the timestamps of their `Action action` instance variables such that the file with the oldest (smallest) timestamp is at the head of the queue. The timestamp comparison is carried out by a `FileActionTimeComparator`.
+
+
+#### Update an Action's timestamp and restore the queue order
+It is worth to be mentioned that the order of the queue is not updated on the fly if contained elements change. Therefore, it is mandatory to call `FileComponentQueue.remove(FileComponent)` and `FileComponentQueue.add(FileComponent)` to update the order of the queue correctly. As this operation is always useful when a timestamp changes, the method `Action.updateTimeStampAndQueue()` is used in almost all states.

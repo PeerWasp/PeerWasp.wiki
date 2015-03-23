@@ -1,4 +1,4 @@
-The `FileEventManager` is the connection between event sources like the `FolderWatchService` or the  `MessageBus`, and the PeerWasp core, which aggregates and handles these events.
+The file event manager (implemented in the class `FileEventManager`) is connection between event sources like the `FolderWatchService` or the  `MessageBus`, and the PeerWasp core, which aggregates and handles these events.
 
 The following section provides bullet points summarizing the handling of the various events from the `FileEventManager`'s perspective.
 

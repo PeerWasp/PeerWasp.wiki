@@ -62,7 +62,7 @@ destination of move operation to download the file. This file is not relevant an
 7. If a remote hard-delete event happens on a file in the `LocalMoveState`, a local create event is issued instead at the destination of the move. This can be done since the file is not known in the network anymore due to the delete operation.
 
 ## State transitions in common operations
-In general, events influence the `currentState` of a file and define future operations this way. The `nextState` defines the state of the file after successfully concluding the operation corresponding to the `currentState`. Thus, the `nextState` is mostly of type `EstablishedState`. For the reasoning behind the `nextState`, check TODO. 
+In general, events influence the `currentState` of a file and define future operations this way. The `nextState` defines the state of the file after successfully concluding the operation corresponding to the `currentState`. Thus, the `nextState` is mostly of type `EstablishedState`. For the reasoning behind the `nextState`, check [[this|Current-State---Next-State]]. 
 This section illustrates the default handling of the most common events and state transitions in a simple way. For this reason, the events are considered to occur in isolation, without other events interfering with the current handling. Once an operation is successful, the final transition to the `nextState` happens.
 
 ### Locally add a file

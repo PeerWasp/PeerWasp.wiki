@@ -2,7 +2,7 @@
 
 * [[Getting Started|getting-started]]
 
-* [[How To Use|how-to-use]]
+* [[How To Use|How-to-Use-It]]
 
 * [[How It Works|how-it-works]]
   * [[Files and folders|files-and-folders]]

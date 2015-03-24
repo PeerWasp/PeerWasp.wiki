@@ -27,6 +27,8 @@
     * [[RemoteUpdateState|remoteupdatestate]]
   * [[Behind moving files|Behind-moving-files]]
   * [[GUI|gui]]
+    *[[Activity Log|Activity-Log]]
+    *[[Context Menu|Context-Menu-(Windows-Explorer)]]
 
 
 * [[FAQ|faq]]

@@ -52,13 +52,13 @@ There is a default handling for most events defined in the `AbstractActionState`
 
 ![all transitions](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/state_machine.PNG)
 
-1. In the `RemoteCreateState`, a local create event is expected since a file is downloaded and locally "created".
+1. In the `RemoteCreateState`, a local create event is expected since a file is downloaded and locally "created". We switch to the `EstablishedState` since the download was obviously successfull and complete.
 2. This is a conflict. The file from the network has a higher priority, hence we stay in the `RemoteCreateState`. The local version of the file is renamed and automatically put into `LocalCreateState` due to the local create event produced by the rename operation
 3. The file was remotely moved after it has been remotely created. Handle it as a remote create event at the 
 destination of move operation to download the file. This file is not relevant anymore, hence the transition into the `InitialState`.
 4. This is a classic case of a conflict, as the same file was modified locally and remotely concurrently from the systems perspective. We stay in `RemoteUpdateState`, as the remote file has the higher priority. The local version is moved, leading to a local create event.
 5. Similar to case 3), the file was remotely moved after it was remotely updated. Handle it as a remote update at the destination of the move operation to download the file. This file is not relevant anymore
-**6. To be removed.**
+6. This case should not happen, since the local create event as part of the move operation already happened before switching into the `LocalMoveState`. However, if another local create event happens on this file, it should not have any effect.
 7. If a remote hard-delete event happens on a file in the `LocalMoveState`, a local create event is issued instead at the destination of the move. This can be done since the file is not known in the network anymore due to the delete operation.
 
 ## State transitions in common operations

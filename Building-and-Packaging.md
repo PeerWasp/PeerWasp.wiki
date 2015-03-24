@@ -11,7 +11,7 @@ Note: build script is taylored to Windows x64
 - [launch4j] (http://launch4j.sourceforge.net/): install the Launch4j Executable Wrapper.
 - [Inno Setup 5] (http://www.jrsoftware.org/isinfo.php): install the *QuickStart Pack*.
 
-## Build Windows Installer - How it works
+## Creating Windows Installer - How it works
 Creating the installer works as follows. In general, the ant build script is responsible for the coordination of all subtasks. First, the Java code is compiled and a jar package is created (using *maven*). Furthermore, all Java dependencies are copied into an external folder (```lib/```).
 Second, the shell extension is compiled (using the *Visual C++ Compiler*) and packaged in a DLL. Two versions are created: x86 and x64 DLL. The DLLs and their dependencies are copied as well.
 Next, an exe launcher for the Java application respectively the jar is created (using *launch4j*). The launcher is responsible for launching the Java VM with the correct parameters. 

@@ -3,6 +3,9 @@
 * [[Getting Started|getting-started]]
 
 * [[How To Use|How-to-Use]]
+  * [[Building and Packaging|Building-and-Packaging]]
+  * [[Bootstrap Node|Bootstrap-Node]]
+  * [User Guide](http://www.peerwasp.com/userguide.html)
 
 * [[How It Works|how-it-works]]
   * [[Files and folders|files-and-folders]]
@@ -32,9 +35,6 @@
   * [[GUI|gui]]
     * [[Activity Log|Activity-Log]]
     * [[Context Menu|Context-Menu-(Windows-Explorer)]]
-  * [[Setup]]
-    * [[Building and Packaging|Building-and-Packaging]]
-    * [[Bootstrap Node|Bootstrap-Node]]
 
 
 * [[FAQ|faq]]

@@ -27,6 +27,7 @@
     * [[RemoteUpdateState|remoteupdatestate]]
   * [[Behind moving files|Behind-moving-files]]
   * [[Message Bus|Message-Bus]]
+  * [[Server|API-Server]]
   * [[Configuration Files|Configuration-Files]]
   * [[GUI|gui]]
     * [[Activity Log|Activity-Log]]

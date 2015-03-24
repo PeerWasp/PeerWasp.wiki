@@ -1,7 +1,7 @@
-# Packaging and Windows Installer
+# Windows Installer
 
 ## Requirements
-In order to package the application and create the installer for distribution, the following additional software is required. 
+In order to package the application and create a Windows installer for distribution, the following additional software is required. 
 
 Note: build script is taylored to Windows x64 
 
@@ -29,7 +29,7 @@ Finally, everything is wrapped in an installer (using *Inno Setup*) that can be 
 - run ```ant win_package``` in order to package the application and create an installer.
 - Note: the installer works with Windows x64 and x86 and contains all files required to run on either platform. Hence, packaging must be done on a Windows x64 machine due to 64-bit compilation.
 
-### Java Package without Installer
+# Java Package without Installer
 Maven can be used to create a simple Java package (.jar) without an installer and without the shell extension. 
 
 Run: 
@@ -37,7 +37,7 @@ Run:
 mvn package -DskipTests
 ```
 
-The package will be created in the `target/` folder. Furthermore, all further Java dependencies are copied into the `lib/` folder. 
+The package will be created in the `target/` folder. In addition, all further Java dependencies are copied into the `lib/` folder. 
 
 ## Development
 ### Snapshots

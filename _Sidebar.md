@@ -26,6 +26,7 @@
     * [[RemoteCreateState|remotecreatestate]]
     * [[RemoteUpdateState|remoteupdatestate]]
   * [[Behind moving files|Behind-moving-files]]
+  * [[GUI|gui]]
 
 
 * [[FAQ|faq]]

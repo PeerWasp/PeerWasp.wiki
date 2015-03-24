@@ -26,9 +26,14 @@
     * [[RemoteCreateState|remotecreatestate]]
     * [[RemoteUpdateState|remoteupdatestate]]
   * [[Behind moving files|Behind-moving-files]]
+  * [[Message Bus|Message-Bus]]
+  * [[Configuration Files|Configuration-Files]]
   * [[GUI|gui]]
     * [[Activity Log|Activity-Log]]
     * [[Context Menu|Context-Menu-(Windows-Explorer)]]
+  * [[Setup]]
+    * [[Building and Packaging|Building-and-Packaging]]
+    * [[Bootstrap Node|Bootstrap-Node]]
 
 
 * [[FAQ|faq]]

@@ -21,12 +21,12 @@ Second, a node can join an existing network. Thus, an address of another node is
 ## Create Network (create initial node)
 Run the following command. Replace `y.y.y` with the current version:
 ```
-java -Djava.net.preferIPv4Stack=true -jar bootstrap-node-y.y.y.jar
+java -Djava.net.preferIPv4Stack=true -jar peerwasp-node-y.y.y.jar
 ```
 ## Join Network (connect to existing node) 
 Run the following command. Replace `y.y.y` with the current version and specify the address of the node by replacing `address_of_the_node`:
 ```
-java -Djava.net.preferIPv4Stack=true -jar bootstrap-node-y.y.y.jar address_of_the_node
+java -Djava.net.preferIPv4Stack=true -jar peerwasp-node-y.y.y.jar address_of_the_node
 ```
 
 # Notes

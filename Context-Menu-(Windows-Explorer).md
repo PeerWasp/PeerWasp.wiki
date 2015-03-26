@@ -42,7 +42,7 @@ The [Casablanca C++ REST SDK](https://casablanca.codeplex.com/) is used to creat
 The port of the server is read from the Windows registry dynamically.
 
 ## Server
-The server is described in detail on the following page of the wiki: [API Server](https://github.com/PeerWasp/PeerWasp/wiki/API-Server).
+The server is described in detail on the following page of the wiki: [[API Server|API-Server]].
 
 # Development 
 ## Registry Entries

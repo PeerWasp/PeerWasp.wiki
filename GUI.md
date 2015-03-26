@@ -29,9 +29,9 @@ The Tray has two responsibilities.
 
 ### Activity Log
 The activity log contains information about events such as file operations that succeeded or failed.
-* The internals are described in details on the following wiki page: [Activity log](https://github.com/PeerWasp/PeerWasp/wiki/Activity-Log)
+* The internals are described in details on the following wiki page: [[Activity log|Activity-Log]]
 
 ### Shell Extension 
 The context menu shell extension consists of two parts: a server part in the Java application and a shell extension written in C++, which integrates with the Windows Explorer. 
-* The server is described on the following wiki page: [Server](https://github.com/PeerWasp/PeerWasp/wiki/API-Server)
-* The context menu shell extension is described on the following wiki page: [Shell Extension](https://github.com/PeerWasp/PeerWasp/wiki/Context-Menu-(Windows-Explorer))
+* The server is described on the following wiki page: [[Server|API-Server]]
+* The context menu shell extension is described on the following wiki page: [[Shell Extension|Context-Menu-(Windows-Explorer)]]

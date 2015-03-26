@@ -6,7 +6,7 @@ Most of the GUI parts are written in Java using the [JavaFX](http://docs.oracle.
 The JavaFX GUI is written following the model-view-presented approach where the visible elements are separated from the logic and the model. 
 The views are written using [FXML](http://docs.oracle.com/javase/8/javafx/fxml-tutorial/why_use_fxml.htm#JFXMG137). FXML is an XML-based declarative markup language that can be used to define user interfaces for JavaFX. Each FXML view has an associated controller, which implements the logic in Java.
 
-![GUI Overview](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/gui.png)
+![GUI Overview](https://github.com/PeerWasp/PeerWasp/blob/master/documentation/gui.png)
 
 
 ## Components 
@@ -29,9 +29,9 @@ The Tray has two responsibilities.
 
 ### Activity Log
 The activity log contains information about events such as file operations that succeeded or failed.
-* The internals are described in details on the following wiki page: [Activity log](https://github.com/Hive2Hive/PeerBox/wiki/Activity-Log)
+* The internals are described in details on the following wiki page: [Activity log](https://github.com/PeerWasp/PeerWasp/wiki/Activity-Log)
 
 ### Shell Extension 
 The context menu shell extension consists of two parts: a server part in the Java application and a shell extension written in C++, which integrates with the Windows Explorer. 
-* The server is described on the following wiki page: [Server](https://github.com/Hive2Hive/PeerBox/wiki/API-Server)
-* The context menu shell extension is described on the following wiki page: [Shell Extension](https://github.com/Hive2Hive/PeerBox/wiki/Context-Menu-(Windows-Explorer))
+* The server is described on the following wiki page: [Server](https://github.com/PeerWasp/PeerWasp/wiki/API-Server)
+* The context menu shell extension is described on the following wiki page: [Shell Extension](https://github.com/PeerWasp/PeerWasp/wiki/Context-Menu-(Windows-Explorer))

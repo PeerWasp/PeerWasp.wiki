@@ -12,7 +12,7 @@ In a next step, the shell queries the extension for a context menu. This allows 
 Finally, the shell will call invoke on the extension if the user selects a menu item of the custom menu. 
 The extension will then execute the desired operation by issuing a request to the server. 
 
-![Context Menu Extension](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/context_menu.png)
+![Context Menu Extension](https://github.com/PeerWasp/PeerWasp/blob/master/documentation/context_menu.png)
 
 ## Implementation
 Two interfaces are crucial and have to be implemented for a context menu shell extension. 
@@ -42,7 +42,7 @@ The [Casablanca C++ REST SDK](https://casablanca.codeplex.com/) is used to creat
 The port of the server is read from the Windows registry dynamically.
 
 ## Server
-The server is described in detail on the following page of the wiki: [API Server](https://github.com/Hive2Hive/PeerBox/wiki/API-Server).
+The server is described in detail on the following page of the wiki: [API Server](https://github.com/PeerWasp/PeerWasp/wiki/API-Server).
 
 # Development 
 ## Registry Entries

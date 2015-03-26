@@ -11,7 +11,7 @@ The following figure shows the overall architecture of the activity log. There a
 In summary, events produced by application components and distributed over the message bus are received by collectors. Collectors transform events into messages called activity items, which target the end-user.
 The activity items are collected over time in the activity logger and shown to the user in the activity view (GUI).
 
-![Activity Log Architecture Overview](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/activity_logger.png)
+![Activity Log Architecture Overview](https://github.com/PeerWasp/PeerWasp/blob/master/documentation/activity_logger.png)
 
 ### Core
 #### Collectors

@@ -12,7 +12,7 @@ This page describes the message bus concept and shows how to use the message bus
 The message bus is backed by the [MBassador message bus](https://github.com/bennidi/mbassador) library.
 The following figure shows the concept of the message bus.
 
-![Message Bus](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/message_bus.png)
+![Message Bus](https://github.com/PeerWasp/PeerWasp/blob/master/documentation/message_bus.png)
 
 ### Message Bus
 There exist one message bus (`MessageBus`) in PeerWasp, i.e. it is implemented as a singleton. The bus accepts only `IMessage` messages. 

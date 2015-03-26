@@ -26,7 +26,7 @@ The relationship between a folder containting files and additional folders is re
 
 Common attributes and methods have been merged into an abstract base class `AbstractFileComponent` as shown in the figure below. Since the `FileLeaf` does not add much to the base class, its documentation is omitted here.
 
-![](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/FileComposite_simple.png)
+![](https://github.com/PeerWasp/PeerWasp/blob/master/documentation/FileComposite_simple.png)
 
 ### AbstractFileComponent
 

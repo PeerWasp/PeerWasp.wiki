@@ -31,7 +31,7 @@ These outstanding file operations are maintained using an `FileComponentQueue`, 
 #Implementation
 This section shows the different stages of the file event aggregation.
 
-![event aggregation](https://github.com/Hive2Hive/PeerBox/blob/master/documentation/event_aggregation.png)
+![event aggregation](https://github.com/PeerWasp/PeerWasp/blob/master/documentation/event_aggregation.png)
 
 ##Event sources
 The `FolderWatchService` reports file events from the file system. The `MessageBus` is used by Hive2Hive and GUI components to publish events. A list of events is accessible [[here|List-of-file-events]].

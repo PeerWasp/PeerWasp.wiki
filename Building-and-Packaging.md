@@ -19,7 +19,12 @@ Finally, everything is wrapped in an installer (using *Inno Setup*) that can be 
 
 ## Create Installer for Windows - Step by Step
 ### Preparations and Configuration (property files) 
+
+#### Version
 - Open ```App.properties``` and set the property ```app.version``` to the current version (same as in the ```pom.xml``` file). It should have the form ```x.x.x``` (integers only).
+- The Java version is specified in the ```launch4j.properties``` file. The required minimal version can be set with the variable ```launch4j.java_version_min```.
+
+#### Miscellaneous
 - Paths to additional applications (e.g. Visual Studio and Inno Setup) are specified in *.properties files. Usually, it is not required to adapt these files if default locations are used (such as C:\Program Files\\...). Otherwise, the paths should be set accordingly.
 - Make sure that the ```JAVA_HOME``` variable is set. It should point to the JDK (e.g. ```C:\Program Files\Java\jdk1.8.0\```). Maven will use the JDK specified by the ```JAVA_HOME``` variable to compile the Java code and package the application.
 - If it is the first time the installer is built, an additional step is required because Visual Studio respectively [NuGet](https://www.nuget.org/) must download additional dependencies for the shell extension first. Thus, open the Visual Studio solution ```.\WindowsShellExtensions\ContextMenu.sln``` and wait until nuget finishes downloading the required dependencies. Afterwards, build the project and make sure that building succeeds. Once done, compiling is done by the ant build script for future builds.

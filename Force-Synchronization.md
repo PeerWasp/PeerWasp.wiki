@@ -1,6 +1,27 @@
 # Force Synchronization
-## Architecture
-![Force Synchronization Overview](https://github.com/PeerWasp/PeerWasp/blob/master/documentation/persistency.png)
+If the application is running and the user is logged in, new and modified files are uploaded
+and downloaded continuously as soon as changes are recognized. Local file events are cap-
+tured by the watch service and processed by the state machine to determine the operation
+that has to be executed. Similar, remote events are received from the network and pro-
+cessed, which keeps the local files synchronized with changes made on other clients or by
+other users in case of a shared folder. However, if the application is not running, events are
+not received and processed. As a consequence, the files may not be synchronized anymore
+if either local files or files in the network change. Thus, the application has to make sure
+that the files are in a consistent state again as soon as the application is started and the
+user is logged in: all modified or new files on disk must be uploaded and updated files in
+the network must be downloaded. Furthermore, files that do not exist anymore should be
+removed. 
 
-## Synchronization
-[Table](https://cdn.rawgit.com/PeerWasp/PeerWasp/master/documentation/persistence/table.html) (available as [csv](https://github.com/PeerWasp/PeerWasp/blob/master/documentation/persistence/persistence.csv))
+This procedure is called force synchronization. It is executed directly after login and 
+on demand (right click in synchronization view).
+
+## Architecture
+The following figure shows the architecture of force synchronization.
+It consists of two main components. The first component is responsible for persisting metadata. The second component uses the stored metadata and the files in the network and on disk for synchronization. 
+
+*Metadata* of the files on disk (file tree) as well as the user profile stored in the network are periodically saved in a database.
+The database is an embedded [H2 database](http://www.h2database.com/). Each user has its own database which is stored in a file. The database is created or loaded during the login procedure. [sql2o](http://www.sql2o.org/ ) is used to simplify SQL query handling. Furthermore, [HikariCP](https://brettwooldridge.github.io/HikariCP/) provides a JDBC connection pool (respectively a `DataSource`).
+The metadata mainly contains the following attributes: file path, boolean flag indicating whether it is a file or a folder, the content hash.
+`ForceSynchronization` uses the metadata stored in the database, the files on disk and the user profile form the network to synchronize the files. This is done iteratively by looking at each file or folder and determining a result, i.e. deciding the operation to execute (e.g. upload, download, conflict, ...).
+
+![Force Synchronization Overview](https://github.com/PeerWasp/PeerWasp/blob/master/documentation/persistency.png)

@@ -25,3 +25,10 @@ The metadata mainly contains the following attributes: file path, boolean flag i
 `ForceSynchronization` uses the metadata stored in the database, the files on disk and the user profile form the network to synchronize the files. This is done iteratively by looking at each file or folder and determining a result, i.e. deciding the operation to execute (e.g. upload, download, conflict, ...).
 
 ![Force Synchronization Overview](https://github.com/PeerWasp/PeerWasp/blob/master/documentation/persistency.png)
+
+## Synchronization
+The synchronization is done in two steps. First, the local file tree is updated. Second, the files are actively synchronized by uploading or downloading files.
+
+### Tree initialization 
+Since the file tree may be out of date or not exist yet, a new tree is created. The tree contains all files of the user profile in the network as well as all files on disk. It is not important whether a file exists on disk and in the network or only on disk or only in the network.
+The purpose of the initialization is that the tree covers the whole "file universe", i.e. each possible file is represented in the tree regardless of its physical location.

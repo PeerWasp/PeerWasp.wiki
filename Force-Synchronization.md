@@ -32,3 +32,22 @@ The synchronization is done in two steps. First, the local file tree is updated.
 ### Tree initialization 
 Since the file tree may be out of date or not exist yet, a new tree is created. The tree contains all files of the user profile in the network as well as all files on disk. It is not important whether a file exists on disk and in the network or only on disk or only in the network.
 The purpose of the initialization is that the tree covers the whole "file universe", i.e. each possible file is represented in the tree regardless of its physical location.
+
+### Synchronization
+After building the file tree, 4 views are built:
+- local files on disk, i.e. the current view on disk)
+- local files according to the database, i.e. the past view on disk
+- remote files in the network, i.e. the current view as given by the network
+- remote files accroding to the database, i.e. the past view in the network
+
+The four views represent the current and the past view on disk and in the network. These views are used to synchronize the files.
+For each file, the following procedure is executed.
+First, it is determined whether the file *exists* or *existed* according to the four views. This results in 4 boolean values: exists on disk, exists in the network, existed on disk, existed in the network.
+The booleans result in 16 different cases that may occur. 15 of them are considered (it cannot occur that all flags are false). Each case can be used to determine the operation that needs to be executed in order to synchronize the files.
+
+For instance, if a file *exists on disk*, but not in any other view, it should be uploaded, i.e. added to the network.
+If a file exists on disk as well as in the network, the content hashes are used to determine how the file is synchronized by uploading, downloading or conflicting the file.
+
+The following [Table](https://cdn.rawgit.com/PeerWasp/PeerWasp/master/documentation/persistence/table.html) (available as [csv](https://github.com/PeerWasp/PeerWasp/blob/master/documentation/persistence/persistence.csv))
+lists all cases and how synchronization is performed.
+
